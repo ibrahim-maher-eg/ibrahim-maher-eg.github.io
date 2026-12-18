@@ -1,0 +1,54 @@
+/* Three classic accent options on the same layout. Only colour changes.
+   Selected with ?p=1|2|3 (or html.p1/p2/p3). Default stays the current orange. */
+html.p1, html.p2, html.p3 {
+  --bg: #0a0806;
+  --bg-deep: #000000;
+  --surface: #12100d;
+  --surface-2: #191510;
+  --ink: #f4ece3;
+  --muted: #a89a8c;
+  --line: #241d17;
+  --line-strong: #3a2c22;
+}
+html.p3, html.p3[data-theme="dark"], html.p3[data-theme="light"] { --ink: #f2efe9; --muted: #a09a8c; }
+
+html.p1, html.p1[data-theme="dark"], html.p1[data-theme="light"] { --accent: #b45309; --accent-ink: #d97706; --gold: #b45309; }
+html.p2, html.p2[data-theme="dark"], html.p2[data-theme="light"] { --accent: #9a4a2a; --accent-ink: #c06a45; --gold: #9a4a2a; }
+html.p3, html.p3[data-theme="dark"], html.p3[data-theme="light"] { --accent: #8f7a3c; --accent-ink: #b39a55; --gold: #8f7a3c; }
+
+/* no glow behind the portrait in any palette: the photo sits plain */
+html.p1 .hero::before, html.p2 .hero::before, html.p3 .hero::before,
+html.p1 .hero-stage::before, html.p2 .hero-stage::before, html.p3 .hero-stage::before { content: none; display: none; }
+html.p1 .hero-portrait, html.p2 .hero-portrait, html.p3 .hero-portrait {
+  border-color: rgba(255, 255, 255, 0.16);
+  box-shadow: 0 30px 70px -46px rgba(0, 0, 0, 0.9);
+}
+html.p1 .brand-mark, html.p2 .brand-mark, html.p3 .brand-mark { filter: none; }
+html.p1 .hero-eyebrow .dot, html.p2 .hero-eyebrow .dot, html.p3 .hero-eyebrow .dot {
+  background: var(--accent);
+  box-shadow: 0 0 0 4px color-mix(in srgb, var(--accent) 18%, transparent);
+}
+
+/* the accent stops shouting: the main button becomes warm ivory */
+html.p1 .btn-primary, html.p2 .btn-primary, html.p3 .btn-primary {
+  background: var(--ink); color: #0a0806; border-color: var(--ink);
+  box-shadow: none; font-weight: 700;
+}
+html.p1 .btn-primary:hover, html.p2 .btn-primary:hover, html.p3 .btn-primary:hover {
+  background: #fff; color: #0a0806; border-color: #fff; box-shadow: none;
+}
+html.p1 .btn-ghost, html.p2 .btn-ghost, html.p3 .btn-ghost {
+  border-color: var(--line-strong); color: var(--ink);
+}
+html.p1 .hero-role, html.p2 .hero-role, html.p3 .hero-role { color: var(--accent-ink); font-weight: 600; }
+html.p1 .nav-links a.is-active, html.p2 .nav-links a.is-active, html.p3 .nav-links a.is-active {
+  color: var(--accent-ink); background: color-mix(in srgb, var(--accent) 14%, transparent);
+}
+html.p1 .svc-card:nth-child(1), html.p2 .svc-card:nth-child(1), html.p3 .svc-card:nth-child(1) {
+  background: linear-gradient(150deg, color-mix(in srgb, var(--accent) 88%, #ffffff 12%), var(--accent) 60%, color-mix(in srgb, var(--accent) 80%, #000000 20%));
+  border-color: color-mix(in srgb, var(--accent) 60%, transparent);
+  box-shadow: none;
+  color: #0f0a06;
+}
+html.p1 .svc-card:nth-child(1) .svc-title, html.p2 .svc-card:nth-child(1) .svc-title, html.p3 .svc-card:nth-child(1) .svc-title { color: #0f0a06; }
+html.p1 .svc-card:nth-child(1) .svc-text, html.p2 .svc-card:nth-child(1) .svc-text, html.p3 .svc-card:nth-child(1) .svc-text { color: rgba(15, 10, 6, 0.8); }

@@ -1,0 +1,11 @@
+{
+  "note": "One entry per published analysis. The home page reads this file and shows the newest entry by date, so nothing on the page has to be edited by hand when a new analysis ships.",
+  "analyses": [
+    {
+      "slug": "analysis/juhayna/",
+      "date": "2026-12-17",
+      "en": { "title": "Juhayna, FY2025", "line": "Sales up 23%, net profit down 30%, and the reason traced in figures." },
+      "ar": { "title": "جهينة، السنة المالية 2025", "line": "المبيعات زادت 23%، وصافي الربح نزل 30%، والسبب متتبَّع بالأرقام." }
+    }
+  ]
+}

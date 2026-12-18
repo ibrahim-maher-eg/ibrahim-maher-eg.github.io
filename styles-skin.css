@@ -1,0 +1,16 @@
+/* Inner pages: the same type and colour language as the home page.
+   Replaces the Google Fonts request with the self-hosted families in /fonts. */
+:root{
+  --ff-ar:"Noto Sans Arabic","Hanken Grotesk",system-ui,-apple-system,sans-serif;
+  --ff-num:"Hanken Grotesk","Noto Sans Arabic",system-ui,sans-serif;
+  --ff-display:"Instrument Serif","Amiri",Georgia,serif;
+}
+body{font-family:var(--ff-ar);-webkit-font-smoothing:antialiased}
+h1,h2,h3,.hero-title,.sec-title,.card-title,.brand-text strong{
+  font-family:var(--ff-display);font-weight:400;letter-spacing:0;
+}
+h1{line-height:1.06}
+.brand-text strong{letter-spacing:.01em}
+.brand-mark{font-family:"Amiri",serif}
+button,input,select,textarea{font-family:inherit}
+.pg-top{border-bottom:1px solid var(--line)}

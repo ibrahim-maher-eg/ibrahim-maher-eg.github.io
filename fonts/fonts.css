@@ -1,0 +1,5 @@
+/* Self-hosted fonts as files: the browser fetches only the faces the page uses.
+   Instrument Serif 400 normal and italic, Hanken Grotesk variable. SIL Open Font License 1.1. */
+@font-face{font-family:"Instrument Serif";font-style:normal;font-weight:400;font-display:swap;src:url("instrument-serif-1.woff2") format("woff2")}
+@font-face{font-family:"Instrument Serif";font-style:italic;font-weight:400;font-display:swap;src:url("instrument-serif-2.woff2") format("woff2")}
+@font-face{font-family:"Hanken Grotesk";font-style:normal;font-weight:100 900;font-display:swap;src:url("hanken-grotesk-3.woff2") format("woff2")}

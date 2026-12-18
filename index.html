@@ -1,0 +1,325 @@
+<!doctype html>
+<html lang="en" dir="ltr" data-lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ibrahim Maher — accountant and financial reporting</title>
+  <meta name="description" content="Ibrahim Maher, commerce graduate in Alexandria: financial statements, Excel models and reports in Arabic and English.">
+  <meta name="color-scheme" content="dark light">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Ibrahim Maher">
+  <meta property="og:title" content="Ibrahim Maher — accountant and financial reporting">
+  <meta property="og:description" content="Financial statements, Excel models and reports in Arabic and English.">
+  <meta property="og:url" content="https://ibrahim-maher-eg.github.io/">
+  <meta property="og:image" content="https://ibrahim-maher-eg.github.io/og.png">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="627">
+  <meta property="og:image:alt" content="Ibrahim Maher — accounting, financial analysis, Excel">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:locale:alternate" content="ar_EG">
+  <link rel="canonical" href="https://ibrahim-maher-eg.github.io/">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Ibrahim Maher — accountant and financial reporting">
+  <meta name="twitter:description" content="Financial statements, Excel models and reports in Arabic and English.">
+  <meta name="twitter:image" content="https://ibrahim-maher-eg.github.io/og.png">
+  <meta name="twitter:image:alt" content="Ibrahim Maher — accounting, financial analysis, Excel">
+  <script>
+    /* Language and theme are set before the first paint, so there is no flash. */
+    (function () {
+      var lang = "en";
+      var q = /[?&]lang=(ar|en)/.exec(window.location.search);
+      if (q) { lang = q[1]; try { localStorage.setItem("im-lang", lang); } catch (e) {} }
+      else { try { lang = localStorage.getItem("im-lang") || "en"; } catch (e) {} }
+      if (lang !== "ar") lang = "en";
+      var root = document.documentElement;
+      root.setAttribute("data-lang", lang);
+      root.setAttribute("lang", lang);
+      root.setAttribute("dir", lang === "ar" ? "rtl" : "ltr");
+      var theme = "dark";
+      try { theme = localStorage.getItem("leo-theme") || "dark"; } catch (e) {}
+      root.setAttribute("data-theme", theme === "light" ? "light" : "dark");
+      var pal = /[?&]p=([123])/.exec(window.location.search);
+      if (pal) root.classList.add("p" + pal[1]);
+    })();
+  </script>
+  <link rel="preload" href="fonts/hanken-grotesk-3.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="site.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <div class="progress" aria-hidden="true"></div>
+  <div class="scene-host" id="scene-host" aria-hidden="true"></div>
+  <svg class="svg-filters" width="0" height="0" aria-hidden="true" focusable="false" style="position:absolute">
+    <filter id="duotone" color-interpolation-filters="sRGB">
+      <feColorMatrix type="matrix" values="0.2126 0.7152 0.0722 0 0  0.2126 0.7152 0.0722 0 0  0.2126 0.7152 0.0722 0 0  0 0 0 1 0"/>
+      <feComponentTransfer>
+        <feFuncR type="table" tableValues="0.035 0.99"/>
+        <feFuncG type="table" tableValues="0.025 0.945"/>
+        <feFuncB type="table" tableValues="0.02 0.885"/>
+      </feComponentTransfer>
+    </filter>
+  </svg>
+
+  <div class="cursor" id="cursor" aria-hidden="true"><span class="cursor-label" id="cursor-label"></span></div>
+
+  <!-- Intro: the monogram draws in, the name follows, then it lifts away.
+       Skipped entirely with reduced motion or after the first visit in a session. -->
+  <div class="intro" id="intro" aria-hidden="true">
+    <div class="intro-mark"><img src="assets/logo-mark.png" alt="" width="898" height="546"></div>
+    <div class="intro-name" id="intro-name"></div>
+    <div class="intro-line"><span></span></div>
+  </div>
+
+  <header class="site-header">
+    <nav class="nav container" aria-label="Main">
+      <a class="brand" href="#top" aria-label="Back to top"><img class="brand-mark" src="assets/logo-mark.png" alt="" width="898" height="546"><span class="brand-name" data-bind="person.name"></span></a>
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="nav-links">
+        <span class="sr-only">Menu</span>
+        <span class="menu-bar" aria-hidden="true"></span>
+      </button>
+      <ul class="nav-links" id="nav-links">
+        <li><a href="#about" data-bind="nav.about">About</a></li>
+        <li><a href="#services" data-bind="nav.services">What I Do</a></li>
+        <li><a href="#toolkit" data-bind="nav.toolkit">Skills</a></li>
+        <li><a href="#analysis" data-bind="nav.analysis">Analysis</a></li>
+        <li><a href="#experience" data-bind="nav.experience">Experience</a></li>
+        <li><a href="#files" data-bind="nav.files">Portfolio</a></li>
+        <li><a href="#contact" data-bind="nav.contact">Contact</a></li>
+      </ul>
+      <div class="nav-tools">
+        <div class="player" id="player" data-state="idle">
+          <button class="player-btn" type="button" id="sound-toggle" aria-pressed="false" aria-expanded="false" aria-controls="sound-panel" aria-label="Play background sound" title="Play background sound">
+            <span class="player-ico" aria-hidden="true">
+              <svg class="ico-play" viewBox="0 0 24 24"><path d="M9.2 6.1 18.4 12 9.2 17.9z"/></svg>
+              <svg class="ico-pause" viewBox="0 0 24 24"><path d="M9.6 6.4v11.2M14.4 6.4v11.2"/></svg>
+            </span>
+            <span class="player-wave" id="player-wave" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>
+          </button>
+          <div class="player-mini" id="sound-panel" hidden>
+            <div class="player-head">
+              <span class="player-dot" aria-hidden="true"></span>
+              <p class="player-track" id="player-track">Luxury Ambient Piano</p>
+              <button class="player-play" id="player-play" type="button" aria-label="Pause">
+                <svg class="ico-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M9.2 6.1 18.4 12 9.2 17.9z"/></svg>
+                <svg class="ico-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M9.6 6.4v11.2M14.4 6.4v11.2"/></svg>
+              </button>
+            </div>
+            <div class="player-seek" id="player-seek">
+              <div class="player-bar" id="player-bar" role="slider" tabindex="0" aria-label="Playback position" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span class="player-fill" id="player-fill"></span></div>
+            </div>
+            <div class="player-foot">
+              <label class="player-vol" for="sound-volume">
+                <span class="sr-only">Volume</span>
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5h3.2L12 5.5v13L7.2 14.5H4z"/><path d="M15.5 8.6a5 5 0 0 1 0 6.8"/></svg>
+                <input type="range" id="sound-volume" min="0" max="100" step="1" value="30">
+              </label>
+              <span class="player-time" id="player-time">0:00</span>
+            </div>
+          </div>
+        </div>
+        <button class="lang-toggle" type="button" id="lang-toggle" aria-label="Switch language">
+          <span id="lang-toggle-label">AR</span>
+        </button>
+        <button class="theme-toggle" type="button" aria-label="Switch theme">
+          <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 1.5v3M12 19.5v3M4.2 4.2l2.1 2.1M17.7 17.7l2.1 2.1M1.5 12h3M19.5 12h3M4.2 19.8l2.1-2.1M17.7 6.3l2.1-2.1"/></svg>
+          <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 14.5A8.5 8.5 0 0 1 9.5 3.5a8.5 8.5 0 1 0 11 11z"/></svg>
+        </button>
+      </div>
+    </nav>
+  </header>
+
+  <main id="main">
+    <div class="view" id="home-view">
+    <section class="hero" id="top" aria-labelledby="hero-name">
+      <div class="container hero-inner">
+        <div class="hero-text">
+          <p class="hero-eyebrow"><span class="dot" aria-hidden="true"></span><span data-bind="person.specialty">Accounting · Financial Analysis · Excel</span></p>
+          <h1 class="hero-name" id="hero-name"></h1>
+          <p class="hero-role"><span data-bind="person.role">Commerce graduate, Alexandria — accounting, financial reporting and Excel models</span></p>
+          <p class="hero-tagline" data-bind="person.tagline">I take published financial statements and turn them into a model that says where the money leaks and what to fix first. The analyses themselves are further down this site, with their numbers and their sources.</p>
+          <div class="hero-ctas" id="hero-ctas"></div>
+          <ul class="stat-row" id="stat-row"></ul>
+        </div>
+        <div class="hero-stage" id="hero-stage">
+          <figure class="hero-portrait" id="hero-portrait">
+            <img id="avatar" alt="" width="800" height="800">
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <div class="tools-strip" aria-label="What I work with">
+      <div class="tools-track" id="tool-strip"></div>
+    </div>
+
+    <section class="section" id="about" aria-labelledby="about-title">
+      <div class="container about-grid">
+        <h2 class="section-title" id="about-title" data-bind="about.heading"></h2>
+        <div class="about-body">
+          <div class="about-text" id="about-text"></div>
+          <h3 class="minor-title" data-bind="about.skillsHeading"></h3>
+          <ul class="skills" id="skills"></ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="section services" id="services" aria-labelledby="services-title">
+      <div class="container">
+        <div class="section-head">
+          <h2 class="section-title" id="services-title" data-bind="services.heading"></h2>
+          <p class="section-intro" data-bind="services.intro"></p>
+        </div>
+        <ul class="svc-grid" id="services-list"></ul>
+      </div>
+    </section>
+
+    <section class="section story" id="story" aria-labelledby="story-title">
+      <div class="container story-grid">
+        <div class="story-visual" aria-hidden="true">
+          <div class="story-frame" id="story-frame"></div>
+          <div class="story-progress" id="story-progress"></div>
+        </div>
+        <div class="story-body">
+          <h2 class="section-title" id="story-title" data-bind="story.heading"></h2>
+          <ol class="story-steps" id="story-steps"></ol>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="toolkit" aria-labelledby="toolkit-title">
+      <div class="container exp-grid">
+        <div class="exp-head">
+          <h2 class="section-title" id="toolkit-title" data-bind="toolkit.heading"></h2>
+          <p class="section-intro" data-bind="toolkit.intro"></p>
+        </div>
+        <ol class="timeline" id="toolkit-list"></ol>
+      </div>
+    </section>
+
+    <section class="section" id="analysis" aria-labelledby="analysis-title">
+      <div class="container">
+        <div class="section-head">
+          <h2 class="section-title" id="analysis-title" data-bind="analysis.heading"></h2>
+          <p class="section-intro" data-bind="analysis.intro"></p>
+        </div>
+        <ul class="stat-row analysis-stats" id="analysis-stats"></ul>
+        <div class="analysis-preview">
+          <figure class="fin-chart">
+            <figcaption class="fin-title" data-bind="analysis.chart.title"></figcaption>
+            <div class="fin-plot" id="analysis-chart"></div>
+            <p class="fin-note" data-bind="analysis.chart.note"></p>
+          </figure>
+          <figure class="fin-table">
+            <figcaption class="fin-title" data-bind="analysis.snapshot.title"></figcaption>
+            <table id="analysis-table"></table>
+            <p class="fin-note" data-bind="analysis.snapshot.note"></p>
+          </figure>
+        </div>
+        <div class="analysis-body">
+          <p class="analysis-text" data-bind="analysis.text"></p>
+          <p class="analysis-source" data-bind="analysis.source"></p>
+          <p class="portfolio-links" id="analysis-links"></p>
+        </div>
+        <div class="calc" id="analysis-calc"></div>
+      </div>
+    </section>
+
+    <section class="section" id="experience" aria-labelledby="experience-title">
+      <div class="container exp-grid">
+        <div class="exp-head">
+          <h2 class="section-title" id="experience-title" data-bind="experience.heading"></h2>
+          <p class="section-intro" data-bind="experience.intro"></p>
+        </div>
+        <ol class="timeline" id="timeline">
+          <li class="timeline-track" aria-hidden="true"><span class="timeline-fill"></span></li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="section education" id="education" aria-labelledby="education-title">
+      <div class="container exp-grid">
+        <div class="exp-head education-head">
+          <h2 class="section-title" id="education-title" data-bind="education.heading"></h2>
+        </div>
+        <ol class="timeline timeline-education" id="education-list"></ol>
+      </div>
+    </section>
+
+    <section class="section" id="files" aria-labelledby="files-title">
+      <div class="container exp-grid">
+        <div class="exp-head">
+          <h2 class="section-title" id="files-title" data-bind="portfolio.heading"></h2>
+          <p class="section-intro" data-bind="portfolio.intro"></p>
+        </div>
+        <ul class="featured-card" id="featured-card"></ul>
+        <ol class="timeline" id="portfolio-list"></ol>
+      </div>
+    </section>
+
+    <section class="section work" id="projects" aria-labelledby="projects-title">
+      <div class="container">
+        <div class="section-head">
+          <h2 class="section-title" id="projects-title" data-bind="projects.heading"></h2>
+          <p class="section-intro" data-bind="projects.intro"></p>
+        </div>
+      </div>
+      <div class="rail" id="rail">
+        <div class="rail-sticky">
+          <ol class="rail-track" id="project-list"></ol>
+          <div class="rail-meter" aria-hidden="true"><span id="rail-meter"></span></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section contact" id="contact" aria-labelledby="contact-title">
+      <div class="container">
+        <h2 class="section-title" id="contact-title" data-bind="contact.heading"></h2>
+        <p class="contact-text" data-bind="contact.text"></p>
+        <ul class="chan-grid" id="contact-channels"></ul>
+        <p class="copy-status" id="copy-status" role="status" aria-live="polite"></p>
+      </div>
+    </section>
+    </div>
+
+    <section class="closing" id="closing" aria-labelledby="closing-line">
+      <div class="container">
+        <p class="closing-line" id="closing-line" data-bind="closing.line"></p>
+        <a class="btn btn-primary closing-cta" id="closing-cta" data-bind="closing.cta" href="#contact"></a>
+      </div>
+    </section>
+
+    <article class="view project-view" id="project-view" aria-labelledby="pv-title" hidden></article>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>&copy; <span id="year"></span> <span data-bind="person.name"></span>. <span data-bind="footer.note"></span></p>
+      <p class="footer-music"><span data-bind="footer.music"></span> <a href="https://pixabay.com/music/modern-classical-luxury-hotel-music-571615/" target="_blank" rel="noopener noreferrer">Pixabay</a></p>
+      <ul class="social" id="social"></ul>
+      <p class="footer-links"><a href="certificates/" data-bind="footer.certificates"></a></p>
+    </div>
+  </footer>
+
+  <noscript><p class="noscript">This site needs JavaScript to load its content.</p></noscript>
+
+  <script src="content.js"></script>
+  <script src="contact.js"></script>
+  <script src="motion.js"></script>
+  <script src="main.js"></script>
+  <!-- the motion layer is additive: it loads after the page is usable, so the
+       first paint never waits for 117 KB of animation library on a phone -->
+  <script>
+    window.addEventListener("load", function () {
+      ["vendor/gsap.min.js", "vendor/ScrollTrigger.min.js", "motion-gsap.js"].forEach(function (src) {
+        var s = document.createElement("script");
+        s.src = src;
+        document.body.appendChild(s);
+      });
+    });
+  </script>
+  <script src="ambient.js" defer></script>
+  <script src="sound.js" defer></script>
+</body>
+</html>

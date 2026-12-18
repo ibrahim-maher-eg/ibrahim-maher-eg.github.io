@@ -1,0 +1,580 @@
+<!doctype html>
+<html lang="ar" dir="rtl" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>قارئ القوائم — أداة تحليل قوائم مالية | إبراهيم ماهر</title>
+<meta name="description" content="أداة مجانية في المتصفح: تدخل أرقام قائمة الدخل والميزانية، وتطلع الهوامش والنسب والتغير عن الفترة السابقة وقراءة بالعربي للأرقام. كل رقم محسوب من اللي كتبته.">
+<meta property="og:title" content="قارئ القوائم — تحليل قوائم مالية في المتصفح">
+<meta property="og:description" content="تدخل الأرقام، تطلع الهوامش والنسب والقراءة. من غير تسجيل ومن غير سيرفر.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://ibrahim-maher-eg.github.io/analyzer/">
+<meta property="og:image" content="https://ibrahim-maher-eg.github.io/assets/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<link rel="canonical" href="https://ibrahim-maher-eg.github.io/analyzer/">
+<link rel="icon" href="../assets/img/favicon.svg">
+<link rel="stylesheet" href="../assets/css/style.css">
+<link rel="stylesheet" href="../fonts/fonts.css">
+<link rel="stylesheet" href="../fonts/arabic.css">
+<link rel="stylesheet" href="../styles-skin.css">
+<style>
+.an-top{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-block:18px}
+.an-back{font-size:13px;color:var(--muted);display:inline-flex;align-items:center;gap:6px}
+.an-back:hover{color:var(--brand)}
+.an-head{padding-block:clamp(10px,2vw,22px) clamp(14px,2.4vw,22px)}
+.an-head h1{font-size:clamp(1.6rem,4.4vw,2.5rem);line-height:1.2;letter-spacing:-.02em;margin:0 0 10px}
+.an-head p{color:var(--muted);font-size:clamp(13.5px,1.8vw,15.5px);line-height:1.7;max-width:62ch;margin:0}
+.an-badge{display:inline-flex;align-items:center;gap:7px;font-size:11.5px;color:var(--mint);background:var(--mint-soft);border-radius:999px;padding:4px 11px;margin-bottom:12px}
+.an-grid{display:grid;grid-template-columns:1.02fr .98fr;gap:clamp(16px,2.6vw,30px);align-items:start;padding-bottom:40px}
+.card-an{border:1px solid var(--line);border-radius:18px;background:var(--surface);padding:clamp(14px,2vw,20px)}
+.card-an h2{font-size:13px;color:var(--muted-2);margin:0 0 12px;font-weight:600;letter-spacing:.02em}
+.fields{display:grid;grid-template-columns:1fr 1fr;gap:10px 12px}
+.f{display:flex;flex-direction:column;gap:5px;min-width:0}
+.f label{font-size:11.5px;color:var(--muted);line-height:1.35}
+.f input{font:inherit;font-size:14px;color:var(--ink);background:var(--surface-2);border:1px solid var(--line);border-radius:10px;padding:9px 11px;width:100%;font-variant-numeric:tabular-nums}
+.f input:focus{outline:none;border-color:color-mix(in srgb,var(--brand) 55%,var(--line));background:var(--surface-3)}
+.f input::-webkit-outer-spin-button,.f input::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
+.f.gap{grid-column:1/-1}
+.an-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+.btn-sm{font:inherit;font-size:12.5px;border-radius:10px;padding:9px 14px;cursor:pointer;border:1px solid var(--line);background:var(--surface-2);color:var(--ink);transition:border-color .25s,background .25s}
+.btn-sm:hover{border-color:var(--line-strong)}
+.btn-sm.primary{background:var(--brand);color:#15161a;border-color:transparent;font-weight:600}
+.an-note{font-size:11px;color:var(--muted-2);line-height:1.6;margin:12px 0 0}
+.kpis{display:grid;grid-template-columns:repeat(2,1fr);gap:9px;margin-bottom:14px}
+.kpi{border:1px solid var(--line);border-radius:13px;background:var(--surface-2);padding:11px 12px}
+.kpi span{display:block;font-size:10.5px;color:var(--muted-2);margin-bottom:4px}
+.kpi b{font-family:var(--ff-num);font-size:clamp(1.1rem,2.6vw,1.35rem);color:var(--ink);font-variant-numeric:tabular-nums;letter-spacing:-.01em}
+.kpi em{font-style:normal;font-size:11px;margin-inline-start:5px}
+.up{color:var(--mint)}.down{color:var(--red)}.flat{color:var(--muted)}
+.ratio-table{list-style:none;margin:0;padding:0}
+.ratio-table li{display:flex;justify-content:space-between;gap:10px;align-items:baseline;padding:8px 0;border-bottom:1px solid var(--line);font-size:12.5px}
+.ratio-table li:last-child{border-bottom:0}
+.ratio-table span{color:var(--muted)}
+.ratio-table b{font-family:var(--ff-num);font-variant-numeric:tabular-nums;color:var(--ink)}
+.ratio-table b.na{color:var(--muted-2);font-family:inherit;font-size:11.5px;font-weight:400}
+.read{margin:0 0 12px}
+.read p{font-size:13.5px;line-height:1.8;color:var(--ink);margin:0 0 9px}
+.read p:last-child{margin-bottom:0}
+.read p.miss{color:var(--muted);font-size:12.5px}
+.flags{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px}
+.flags li{display:flex;gap:9px;font-size:12.5px;line-height:1.65;color:var(--ink);background:var(--red-soft);border:1px solid color-mix(in srgb,var(--red) 30%,transparent);border-radius:11px;padding:9px 11px}
+.flags li i{color:var(--red);font-style:normal;flex:0 0 auto}
+.flags li.ok{background:var(--mint-soft);border-color:color-mix(in srgb,var(--mint) 28%,transparent)}
+.flags li.ok i{color:var(--mint)}
+.an-foot{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px;padding-top:12px;border-top:1px solid var(--line)}
+.an-honest{font-size:11px;color:var(--muted-2);line-height:1.65;margin-top:12px}
+.toast{position:fixed;inset-inline:0;bottom:18px;margin:auto;width:max-content;max-width:90vw;background:var(--surface-3);border:1px solid var(--line-strong);color:var(--ink);font-size:12.5px;padding:9px 16px;border-radius:999px;opacity:0;transform:translateY(8px);transition:.3s;pointer-events:none;z-index:50}
+.toast.on{opacity:1;transform:none}
+@media(max-width:880px){
+  .an-grid{grid-template-columns:1fr}
+  .fields{grid-template-columns:1fr}
+  .kpis{grid-template-columns:1fr 1fr}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="an-top">
+    <a class="an-back" href="../"><span aria-hidden="true">→</span><span data-back>رجوع للموقع</span></a>
+    <div style="display:flex;gap:8px">
+      <button class="btn-sm" id="langBtn" type="button">EN</button>
+    </div>
+  </div>
+
+  <header class="an-head">
+    <span class="an-badge"><i aria-hidden="true">●</i><span data-t="badge">أداة شغالة في المتصفح — من غير تسجيل</span></span>
+    <h1 data-t="title">قارئ القوائم</h1>
+    <p data-t="lede">تدخل أرقام قائمة الدخل (والميزانية لو متاحة)، والأداة تحسب الهوامش والنسب والتغيّر عن الفترة السابقة، وتكتب قراءة قصيرة بالأرقام اللي كتبتها، وتعلّم على اللي يستاهل الانتباه. كل رقم هنا محسوب من مدخلاتك — مفيش أرقام جاهزة.</p>
+  </header>
+
+  <div class="an-grid">
+    <section class="card-an" aria-labelledby="inpTitle">
+      <h2 id="inpTitle" data-t="inputsTitle">الأرقام (بالألف أو بالمليون — المهم نفس الوحدة)</h2>
+
+      <div class="fields">
+        <div class="f"><label for="rev_c" data-t="rev">الإيرادات — الفترة الحالية</label><input id="rev_c" type="number" inputmode="decimal" step="any" placeholder="0"></div>
+        <div class="f"><label for="rev_p" data-t="revP">الإيرادات — الفترة السابقة</label><input id="rev_p" type="number" inputmode="decimal" step="any" placeholder="0"></div>
+        <div class="f"><label for="cogs_c" data-t="cogs">تكلفة المبيعات — الحالية</label><input id="cogs_c" type="number" inputmode="decimal" step="any" placeholder="0"></div>
+        <div class="f"><label for="cogs_p" data-t="cogsP">تكلفة المبيعات — السابقة</label><input id="cogs_p" type="number" inputmode="decimal" step="any" placeholder="0"></div>
+        <div class="f"><label for="opex_c" data-t="opex">مصروفات تشغيلية — الحالية</label><input id="opex_c" type="number" inputmode="decimal" step="any" placeholder="0"></div>
+        <div class="f"><label for="opex_p" data-t="opexP">مصروفات تشغيلية — السابقة</label><input id="opex_p" type="number" inputmode="decimal" step="any" placeholder="0"></div>
+        <div class="f"><label for="fin_c" data-t="fin">مصاريف تمويل — الحالية</label><input id="fin_c" type="number" inputmode="decimal" step="any" placeholder="0"></div>
+        <div class="f"><label for="fin_p" data-t="finP">مصاريف تمويل — السابقة</label><input id="fin_p" type="number" inputmode="decimal" step="any" placeholder="0"></div>
+        <div class="f"><label for="net_c" data-t="net">صافي الربح — الحالي</label><input id="net_c" type="number" inputmode="decimal" step="any" placeholder="0"></div>
+        <div class="f"><label for="net_p" data-t="netP">صافي الربح — السابق</label><input id="net_p" type="number" inputmode="decimal" step="any" placeholder="0"></div>
+      </div>
+
+      <h2 style="margin-top:18px" data-t="bsTitle">من الميزانية (اختياري)</h2>
+      <div class="fields">
+        <div class="f"><label for="ca" data-t="ca">أصول متداولة</label><input id="ca" type="number" inputmode="decimal" step="any" placeholder="—"></div>
+        <div class="f"><label for="cl" data-t="cl">التزامات متداولة</label><input id="cl" type="number" inputmode="decimal" step="any" placeholder="—"></div>
+        <div class="f"><label for="inv" data-t="inv">مخزون</label><input id="inv" type="number" inputmode="decimal" step="any" placeholder="—"></div>
+        <div class="f"><label for="ar" data-t="ar">مدينون (عملاء)</label><input id="ar" type="number" inputmode="decimal" step="any" placeholder="—"></div>
+        <div class="f"><label for="debt" data-t="debt">إجمالي الدين</label><input id="debt" type="number" inputmode="decimal" step="any" placeholder="—"></div>
+        <div class="f"><label for="eq" data-t="eq">حقوق الملكية</label><input id="eq" type="number" inputmode="decimal" step="any" placeholder="—"></div>
+      </div>
+
+      <div class="an-actions">
+        <button class="btn-sm primary" id="seedBtn" type="button" data-t="seed">املأ مثال جهينة 2025</button>
+        <button class="btn-sm" id="clearBtn" type="button" data-t="clear">امسح</button>
+      </div>
+      <p class="an-note" data-t="seedNote">مثال جهينة من تحليلي لقوائمها المنشورة: 2025 مقابل 2024. المصروفات التشغيلية فيه محسوبة كالباقي بعد مصاريف التمويل وصافي الربح، فهي شاملة الضرائب وبنود تانية — ومفيش أرقام ميزانية، عشان كده نسب السيولة هتطلع «مش محسوبة».</p>
+    </section>
+
+    <section class="card-an" aria-labelledby="outTitle">
+      <h2 id="outTitle" data-t="outTitle">النتيجة</h2>
+      <div class="kpis" id="kpis"></div>
+      <div class="score" id="score" hidden></div>
+      <ul class="ratio-table" id="ratios"></ul>
+      <div class="read" id="read"></div>
+      <ul class="flags" id="flags"></ul>
+      <div class="an-foot">
+        <button class="btn-sm" id="copyBtn" type="button" data-t="copy">انسخ الملخص</button>
+        <button class="btn-sm" id="dlBtn" type="button" data-t="dl">نزّل الملخص (txt)</button>
+      </div>
+      <p class="an-honest" data-t="honest">أداة بنيتها بنفسي بـJavaScript في المتصفح: مفيش سيرفر، مفيش تسجيل، ومفيش نموذج ذكاء اصطناعي بيتكلم. القراءة مبنية على قواعد حسابية من أرقامك — مش تقييم استثماري ولا توصية.</p>
+    </section>
+  </div>
+</div>
+<div class="toast" id="toast"></div>
+
+<script>
+(function () {
+  var LANG = 'en';
+  try { var _l = localStorage.getItem('ig-lang') || localStorage.getItem('im-lang'); LANG = _l === 'ar' ? 'ar' : 'en'; } catch (e) { LANG = 'en'; }
+
+  var T = {
+    ar: {
+      back: 'رجوع للموقع', badge: 'أداة شغالة في المتصفح — من غير تسجيل',
+      title: 'قارئ القوائم',
+      lede: 'تدخل أرقام قائمة الدخل (والميزانية لو متاحة)، والأداة تحسب الهوامش والنسب والتغيّر عن الفترة السابقة، وتكتب قراءة قصيرة بالأرقام اللي كتبتها، وتعلّم على اللي يستاهل الانتباه. كل رقم هنا محسوب من مدخلاتك — مفيش أرقام جاهزة.',
+      inputsTitle: 'الأرقام (بالألف أو بالمليون — المهم نفس الوحدة)',
+      rev: 'الإيرادات — الحالية', revP: 'الإيرادات — السابقة',
+      cogs: 'تكلفة المبيعات — الحالية', cogsP: 'تكلفة المبيعات — السابقة',
+      opex: 'مصروفات تشغيلية — الحالية', opexP: 'مصروفات تشغيلية — السابقة',
+      fin: 'مصاريف تمويل — الحالية', finP: 'مصاريف تمويل — السابقة',
+      net: 'صافي الربح — الحالي', netP: 'صافي الربح — السابق',
+      bsTitle: 'من الميزانية (اختياري)',
+      ca: 'أصول متداولة', cl: 'التزامات متداولة', inv: 'مخزون', ar: 'مدينون (عملاء)', debt: 'إجمالي الدين', eq: 'حقوق الملكية',
+      seed: 'املأ مثال جهينة 2025', clear: 'امسح',
+      seedNote: 'مثال جهينة من تحليلي لقوائمها المنشورة: 2025 مقابل 2024. المصروفات التشغيلية فيه محسوبة كالباقي بعد مصاريف التمويل وصافي الربح، فهي شاملة الضرائب وبنود تانية — ومفيش أرقام ميزانية، عشان كده نسب السيولة هتطلع «مش محسوبة».',
+      outTitle: 'النتيجة',
+      k_growth: 'نمو الإيرادات', k_gm: 'الهامش المجمل', k_om: 'الهامش التشغيلي', k_nm: 'الهامش الصافي',
+      r_cr: 'التداول (متداول/التزامات)', r_qr: 'السريع', r_inv: 'أيام المخزون', r_ar: 'أيام التحصيل', r_de: 'الدين/حقوق الملكية', r_ic: 'تغطية الفوائد (الربح التشغيلي / مصاريف التمويل)',
+      na: 'مش محسوبة', pct: '%', pp: 'نقطة', x: 'مرة', days: 'يوم',
+      empty: 'اكتب رقمين على الأقل (الإيرادات وتكلفتها) عشان تطلع النتيجة.',
+      copy: 'انسخ الملخص', dl: 'نزّل الملخص (txt)',
+      copied: 'اتنسخ', 
+      honest: 'أداة بنيتها بنفسي بـJavaScript في المتصفح: مفيش سيرفر، مفيش تسجيل، ومفيش نموذج ذكاء اصطناعي بيتكلم. القراءة مبنية على قواعد حسابية من أرقامك، ومش تقييم استثماري ولا توصية.',
+      scoreTitle: 'درجة من 100',
+      scoreSub: 'محسوبة من نفس النسب فوق، بأوزان مكتوبة تحت.',
+      dragsTitle: 'إيه اللي نازل بالدرجة',
+      howTitle: 'الدرجة بتتحسب إزاي',
+      howIntro: 'كل عنصر بيتقيّم من 0 لـ1 على مقياس مكتوب، وبعدين بيتوزن. لو مدخل ناقص، العنصر بيتشال والأوزان بتتقسم على الباقي، والدرجة بتتحسب من العناصر المتاحة بس.',
+      notRating: 'دي مساعدة قراءة، مش تصنيف. الأداة مش شايفة القطاع، ولا السياسات المحاسبية، ولا البنود غير المتكررة، ولا سعر السهم. شركة بدرجة 60 ممكن تكون استثمار أحسن من شركة بدرجة 80، وده مش شغل الأداة.',
+      verdicts: ['قراءة قوية من الأرقام اللي دخلتها', 'متينة، وفيها نقط ضعف', 'مختلطة', 'ضعيفة من الأرقام اللي دخلتها'],
+      scoreInsuf: 'مش كفاية أرقام تحسب درجة: محتاج على الأقل ثلاث نسب من اللي فوق.',
+      c_nm: 'الهامش الصافي', c_nmTrend: 'تغيّر الهامش الصافي', c_gm: 'الهامش المجمل',
+      c_growth: 'نمو الإيرادات', c_cr: 'نسبة التداول', c_de: 'الدين/حقوق الملكية', c_ic: 'تغطية الفوائد',
+      w: 'الوزن', a_nm: '0% = صفر · 3% = 0.35 · 8% = 0.75 · 15% فأكتر = 1',
+      a_nmTrend: '-5 نقط = صفر · صفر = 0.5 · +5 نقط = 1',
+      a_gm: '10% = صفر · 20% = 0.4 · 35% = 0.8 · 45% فأكتر = 1',
+      a_growth: '-10% = صفر · صفر = 0.5 · 10% = 0.8 · 20% فأكتر = 1',
+      a_cr: '0.8 = صفر · 1.0 = 0.5 · 1.5 إلى 2.5 = 1 · 4 = 0.6',
+      a_de: '0.3 = 1 · 1 = 0.6 · 2 = 0.15 · 3 فأكتر = صفر',
+      a_ic: '1 مرة = صفر · 2 = 0.4 · 3 = 0.7 · 5 فأكتر = 1',
+      dragLine: 'الوزن {w} من 100، وتقييمها {s} من 1.'
+    },
+    en: {
+      back: 'Back to the site', badge: 'A tool that runs in your browser — no sign-up',
+      title: 'Statement reader',
+      lede: 'Enter income-statement figures (and balance-sheet figures if you have them). The tool computes margins and ratios, the change against the previous period, writes a short read of your own numbers, and flags what deserves a look. Every number is computed from what you typed — nothing is canned.',
+      inputsTitle: 'The figures (thousands or millions — just keep one unit)',
+      rev: 'Revenue — current', revP: 'Revenue — previous',
+      cogs: 'Cost of sales — current', cogsP: 'Cost of sales — previous',
+      opex: 'Operating expenses — current', opexP: 'Operating expenses — previous',
+      fin: 'Finance costs — current', finP: 'Finance costs — previous',
+      net: 'Net profit — current', netP: 'Net profit — previous',
+      bsTitle: 'From the balance sheet (optional)',
+      ca: 'Current assets', cl: 'Current liabilities', inv: 'Inventory', ar: 'Receivables', debt: 'Total debt', eq: 'Equity',
+      seed: 'Fill the Juhayna 2025 example', clear: 'Clear',
+      seedNote: 'The Juhayna example comes from my analysis of its published statements: 2025 against 2024. Operating expenses there are the remainder after finance costs and net profit, so they include tax and other items — and there are no balance-sheet figures, so the liquidity ratios show as not computed. Interest cover here is the operating profit those lines build, divided by finance costs; a filing computes it from reported operating profit, so the two can differ by a decimal.',
+      outTitle: 'The result',
+      k_growth: 'Revenue growth', k_gm: 'Gross margin', k_om: 'Operating margin', k_nm: 'Net margin',
+      r_cr: 'Current ratio', r_qr: 'Quick ratio', r_inv: 'Inventory days', r_ar: 'Receivable days', r_de: 'Debt / equity', r_ic: 'Interest cover (operating profit / finance costs)',
+      na: 'not computed', pct: '%', pp: 'pp', x: 'x', days: 'days',
+      empty: 'Enter at least revenue and cost of sales to get a result.',
+      copy: 'Copy the summary', dl: 'Download the summary (txt)',
+      copied: 'Copied',
+      honest: 'A tool I built myself in plain JavaScript in the browser: no server, no sign-up, and no AI model doing the talking. The read is generated by arithmetic rules from your numbers, not an investment opinion or a recommendation.',
+      scoreTitle: 'Score out of 100',
+      scoreSub: 'Computed from the same ratios above, with the weights written underneath.',
+      dragsTitle: 'What is holding the score down',
+      howTitle: 'How the score is built',
+      howIntro: 'Each part is scored from 0 to 1 on a written scale, then weighted. If an input is missing, that part drops out and the weights are spread over what is left, so the score only uses the parts you gave it enough for.',
+      notRating: 'This is a reading aid, not a rating. It cannot see the industry, the accounting policies, one-off items or the share price. A company scoring 60 can be the better investment than one scoring 80, and judging that is not what this tool does.',
+      verdicts: ['A strong reading on the numbers entered', 'Sound, with soft spots', 'Mixed', 'Weak on the numbers entered'],
+      scoreInsuf: 'Not enough figures for a score: it needs at least three of the ratios above.',
+      c_nm: 'Net margin', c_nmTrend: 'Change in net margin', c_gm: 'Gross margin',
+      c_growth: 'Revenue growth', c_cr: 'Current ratio', c_de: 'Debt / equity', c_ic: 'Interest cover',
+      w: 'Weight', a_nm: '0% = 0 · 3% = 0.35 · 8% = 0.75 · 15% or more = 1',
+      a_nmTrend: '-5 pp = 0 · zero = 0.5 · +5 pp = 1',
+      a_gm: '10% = 0 · 20% = 0.4 · 35% = 0.8 · 45% or more = 1',
+      a_growth: '-10% = 0 · zero = 0.5 · 10% = 0.8 · 20% or more = 1',
+      a_cr: '0.8 = 0 · 1.0 = 0.5 · 1.5 to 2.5 = 1 · 4 = 0.6',
+      a_de: '0.3 = 1 · 1 = 0.6 · 2 = 0.15 · 3 or more = 0',
+      a_ic: '1x = 0 · 2x = 0.4 · 3x = 0.7 · 5x or more = 1',
+      dragLine: 'Weight {w} of 100, scoring {s} out of 1.'
+    }
+  };
+  var D = T[LANG];
+  function t(k) { return D[k] != null ? D[k] : k; }
+
+  var $ = function (id) { return document.getElementById(id); };
+  var IDS = ['rev_c','rev_p','cogs_c','cogs_p','opex_c','opex_p','fin_c','fin_p','net_c','net_p','ca','cl','inv','ar','debt','eq'];
+  var SEED = { rev_c: 29984, rev_p: 24303, cogs_c: 23103, cogs_p: 16913, opex_c: 3802, opex_p: 4059, fin_c: 1169, fin_p: 596, net_c: 1910, net_p: 2735 };
+
+  function num(id) {
+    var el = $(id); if (!el) return null;
+    var v = el.value.trim(); if (v === '') return null;
+    var n = Number(v); return isFinite(n) ? n : null;
+  }
+  function pct(v, dp) { return (v * 100).toFixed(dp == null ? 1 : dp) + '%'; }
+  function signed(v, dp) { return (v > 0 ? '+' : '') + v.toFixed(dp == null ? 1 : dp); }
+  function arrow(v) { return v > 0 ? '▲' : (v < 0 ? '▼' : '•'); }
+  function cls(v) { return v > 0 ? 'up' : (v < 0 ? 'down' : 'flat'); }
+
+  function compute() {
+    var m = {};
+    IDS.forEach(function (id) { m[id] = num(id); });
+    var r = { raw: m };
+    if (m.rev_c != null && m.rev_c > 0) {
+      if (m.cogs_c != null) { r.gp_c = m.rev_c - m.cogs_c; r.gm_c = r.gp_c / m.rev_c; }
+      if (m.opex_c != null && r.gp_c != null) { r.op_c = r.gp_c - m.opex_c; r.om_c = r.op_c / m.rev_c; }
+      if (m.net_c != null) { r.nm_c = m.net_c / m.rev_c; }
+    }
+    if (m.rev_p != null && m.rev_p > 0) {
+      if (m.cogs_p != null) { r.gp_p = m.rev_p - m.cogs_p; r.gm_p = r.gp_p / m.rev_p; }
+      if (m.opex_p != null && r.gp_p != null) { r.op_p = r.gp_p - m.opex_p; r.om_p = r.op_p / m.rev_p; }
+      if (m.net_p != null) { r.nm_p = m.net_p / m.rev_p; }
+      if (m.rev_c != null) r.growth = (m.rev_c - m.rev_p) / m.rev_p;
+    }
+    if (r.gm_c != null && r.gm_p != null) r.dgm = (r.gm_c - r.gm_p) * 100;
+    if (r.nm_c != null && r.nm_p != null) r.dnm = (r.nm_c - r.nm_p) * 100;
+    if (m.rev_c != null && m.rev_p != null && m.rev_p > 0) r.growthPct = ((m.rev_c - m.rev_p) / m.rev_p) * 100;
+    if (m.net_c != null && m.net_p != null && m.net_p !== 0) r.netGrowth = ((m.net_c - m.net_p) / Math.abs(m.net_p)) * 100;
+    if (m.ca != null && m.cl) r.cr = m.ca / m.cl;
+    if (m.ca != null && m.inv != null && m.cl) r.qr = (m.ca - m.inv) / m.cl;
+    if (m.inv != null && m.cogs_c) r.invDays = m.inv / m.cogs_c * 365;
+    if (m.ar != null && m.rev_c) r.arDays = m.ar / m.rev_c * 365;
+    if (m.debt != null && m.eq) r.de = m.debt / m.eq;
+    if (m.fin_c && r.op_c != null) r.ic = r.op_c / m.fin_c;
+    return r;
+  }
+
+  function kpiCard(label, value, delta, deltaLabel) {
+    var d = '';
+    if (delta != null && isFinite(delta)) d = '<em class="' + cls(delta) + '" dir="ltr">' + arrow(delta) + ' ' + signed(delta) + (deltaLabel || '') + '</em>';
+    return '<div class="kpi"><span>' + label + '</span><b dir="ltr">' + value + '</b>' + d + '</div>';
+  }
+
+  function render() {
+    var r = compute(), m = r.raw;
+    var kp = $('kpis'), rt = $('ratios'), rd = $('read'), fl = $('flags');
+    var hasCore = r.gm_c != null;
+
+    if (!hasCore) {
+      kp.innerHTML = '';
+      rt.innerHTML = '';
+      fl.innerHTML = '';
+      rd.innerHTML = '<p class="miss">' + t('empty') + '</p>';
+      return;
+    }
+
+    kp.innerHTML =
+      kpiCard(t('k_growth'), (r.growthPct != null ? signed(r.growthPct) + '%' : '—'), r.growthPct, '%') +
+      kpiCard(t('k_gm'), pct(r.gm_c), r.dgm, t('pp')) +
+      kpiCard(t('k_om'), (r.om_c != null ? pct(r.om_c) : '—'), null, '') +
+      kpiCard(t('k_nm'), (r.nm_c != null ? pct(r.nm_c) : '—'), r.dnm, t('pp'));
+
+    renderScore(r);
+
+    function row(label, val, unit) {
+      return '<li><span>' + label + '</span>' + (val == null || !isFinite(val)
+        ? '<b class="na">' + t('na') + '</b>'
+        : '<b dir="ltr">' + val + (unit || '') + '</b>') + '</li>';
+    }
+    rt.innerHTML =
+      row(t('r_cr'), r.cr != null ? r.cr.toFixed(2) : null) +
+      row(t('r_qr'), r.qr != null ? r.qr.toFixed(2) : null) +
+      row(t('r_inv'), r.invDays != null ? r.invDays.toFixed(0) : null, ' ' + t('days')) +
+      row(t('r_ar'), r.arDays != null ? r.arDays.toFixed(0) : null, ' ' + t('days')) +
+      row(t('r_de'), r.de != null ? r.de.toFixed(2) : null, ' ' + t('x')) +
+      row(t('r_ic'), r.ic != null ? r.ic.toFixed(1) : null, ' ' + t('x'));
+
+    /* ---- the read ---- */
+    var s = [];
+    if (LANG === 'ar') {
+      if (r.growthPct != null) {
+        s.push('الإيرادات ' + (r.growthPct >= 0 ? 'زادت' : 'نزلت') + ' ' + Math.abs(r.growthPct).toFixed(1) + '% عن الفترة السابقة، من ' + fmt(m.rev_p) + ' لـ ' + fmt(m.rev_c) + '.');
+      }
+      if (r.gm_c != null) {
+        var gmTxt = 'الهامش المجمل ' + (r.dgm == null ? 'واقف على ' + pct(r.gm_c) : ((r.dgm >= 0 ? 'اتحسّن ' : 'اتضعّف ') + Math.abs(r.dgm).toFixed(1) + ' نقطة، من ' + pct(r.gm_p) + ' لـ ' + pct(r.gm_c)));
+        s.push(gmTxt + '، يعني كل ١٠٠ من المبيعات بيسيب ' + (r.gm_c * 100).toFixed(1) + ' بعد التكلفة المباشرة.');
+      }
+      if (r.om_c != null) {
+        s.push('المصروفات التشغيلية خدت ' + pct(m.opex_c / m.rev_c) + ' من الإيراد، والربح التشغيلي طلع ' + pct(r.om_c) + (r.op_c < 0 ? ' — يعني التشغيل نفسه خسران قبل الفوايد.' : '.'));
+      }
+      if (r.nm_c != null && m.net_c != null) {
+        s.push('صافي الربح ' + fmt(m.net_c) + ' بهامش ' + pct(r.nm_c) + (r.netGrowth != null ? '، و' + (r.netGrowth >= 0 ? 'زاد ' : 'نزل ') + Math.abs(r.netGrowth).toFixed(1) + '% عن الفترة السابقة' : '') + '.');
+      }
+      if (r.ic != null) {
+        s.push('الربح التشغيلي بيغطي مصاريف التمويل ' + r.ic.toFixed(1) + ' مرة.');
+      }
+      if (r.cr == null) {
+        s.push('__miss__مفيش أرقام ميزانية (أصول والتزامات متداولة)، فمش بحسب السيولة ولا المديونية — مش هخمّن.');
+      } else {
+        s.push('نسبة التداول ' + r.cr.toFixed(2) + '، يعني الأصول المتداولة ' + (r.cr >= 1 ? 'بتغطي' : 'أقل من') + ' الالتزامات المتداولة.');
+      }
+    } else {
+      if (r.growthPct != null) {
+        s.push('Revenue ' + (r.growthPct >= 0 ? 'grew ' : 'fell ') + Math.abs(r.growthPct).toFixed(1) + '% on the previous period, from ' + fmt(m.rev_p) + ' to ' + fmt(m.rev_c) + '.');
+      }
+      if (r.gm_c != null) {
+        s.push('Gross margin ' + (r.dgm == null ? 'stands at ' + pct(r.gm_c) : ((r.dgm >= 0 ? 'improved ' : 'slipped ') + Math.abs(r.dgm).toFixed(1) + ' points, from ' + pct(r.gm_p) + ' to ' + pct(r.gm_c))) + ', so every 100 of sales leaves ' + (r.gm_c * 100).toFixed(1) + ' after direct cost.');
+      }
+      if (r.om_c != null) {
+        s.push('Operating expenses took ' + pct(m.opex_c / m.rev_c) + ' of revenue, leaving an operating margin of ' + pct(r.om_c) + (r.op_c < 0 ? ' — operations lose money before finance costs.' : '.'));
+      }
+      if (r.nm_c != null && m.net_c != null) {
+        s.push('Net profit ' + fmt(m.net_c) + ' at a ' + pct(r.nm_c) + ' margin' + (r.netGrowth != null ? ', ' + (r.netGrowth >= 0 ? 'up ' : 'down ') + Math.abs(r.netGrowth).toFixed(1) + '% on the previous period' : '') + '.');
+      }
+      if (r.ic != null) s.push('Operating profit covers finance costs ' + r.ic.toFixed(1) + ' times.');
+      if (r.cr == null) {
+        s.push('__miss__No balance-sheet figures (current assets and liabilities), so liquidity and leverage are not computed — I will not guess them.');
+      } else {
+        s.push('Current ratio ' + r.cr.toFixed(2) + ': current assets ' + (r.cr >= 1 ? 'cover' : 'fall short of') + ' current liabilities.');
+      }
+    }
+    rd.innerHTML = s.map(function (x) {
+      return x.indexOf('__miss__') === 0 ? '<p class="miss">' + x.replace('__miss__', '') + '</p>' : '<p>' + x + '</p>';
+    }).join('');
+
+    /* ---- flags ---- */
+    var f = [];
+    function push(txt) { f.push(txt); }
+    if (r.growthPct != null && r.growthPct > 0 && r.dgm != null && r.dgm < -2) {
+      push(LANG === 'ar'
+        ? 'المبيعات زادت ' + r.growthPct.toFixed(1) + '% والهامش المجمل نزل ' + Math.abs(r.dgm).toFixed(1) + ' نقطة: التكلفة المباشرة بقت بتاخد نسبة أكبر من كل جنيه مبيعات، والنمو ده مش بيسيب ربح.'
+        : 'Sales grew ' + r.growthPct.toFixed(1) + '% while gross margin fell ' + Math.abs(r.dgm).toFixed(1) + ' points: direct cost now takes a bigger share of every pound of sales, so that growth is not leaving profit behind.');
+    }
+    if (r.growthPct != null && r.growthPct < 0) {
+      push(LANG === 'ar' ? 'الإيرادات نزلت ' + Math.abs(r.growthPct).toFixed(1) + '% عن الفترة السابقة.' : 'Revenue fell ' + Math.abs(r.growthPct).toFixed(1) + '% on the previous period.');
+    }
+    if (r.op_c != null && r.op_c < 0) {
+      push(LANG === 'ar' ? 'الربح التشغيلي سالب: التشغيل مش بيغطي مصروفاته قبل الفوايد والضرايب.' : 'Operating profit is negative: operations do not cover their own costs before finance and tax.');
+    }
+    if (r.ic != null && r.ic < 3) {
+      push(LANG === 'ar' ? 'الربح التشغيلي بيغطي الفوايد ' + r.ic.toFixed(1) + ' مرة بس — أقل من ٣ يعني هامش أمان ضعيف لو الفايدة زادت.' : 'Operating profit covers finance costs only ' + r.ic.toFixed(1) + ' times — below 3 is a thin cushion if rates rise.');
+    }
+    if (r.nm_c != null && r.nm_c < 0.03) {
+      push(LANG === 'ar' ? 'الهامش الصافي ' + pct(r.nm_c) + ': أقل من ٣%، أي اضطراب بسيط في التكلفة أو السعر بيمسح الربح.' : 'Net margin of ' + pct(r.nm_c) + ': below 3%, so a small move in cost or price wipes the profit out.');
+    }
+    if (r.cr != null && r.cr < 1) {
+      push(LANG === 'ar' ? 'نسبة التداول ' + r.cr.toFixed(2) + ': الالتزامات المتداولة أكبر من الأصول المتداولة.' : 'Current ratio ' + r.cr.toFixed(2) + ': current liabilities exceed current assets.');
+    }
+    if (r.qr != null && r.qr < 0.7) {
+      push(LANG === 'ar' ? 'النسبة السريعة ' + r.qr.toFixed(2) + ' بعد استبعاد المخزون — الاعتماد على بيع المخزون كبير.' : 'Quick ratio ' + r.qr.toFixed(2) + ' once inventory is excluded — too much reliance on selling stock.');
+    }
+    if (r.de != null && r.de > 2) {
+      push(LANG === 'ar' ? 'الدين ' + r.de.toFixed(2) + ' مرة حقوق الملكية: الشركة ممولة بالدين أكتر من مالكيها.' : 'Debt is ' + r.de.toFixed(2) + ' times equity: the company is funded more by lenders than by owners.');
+    }
+    if (r.invDays != null && r.invDays > 120) {
+      push(LANG === 'ar' ? 'أيام المخزون ' + r.invDays.toFixed(0) + ' يوم: رأس مال محبوس في المخزن.' : 'Inventory sits ' + r.invDays.toFixed(0) + ' days: capital tied up in stock.');
+    }
+    if (r.arDays != null && r.arDays > 90) {
+      push(LANG === 'ar' ? 'أيام التحصيل ' + r.arDays.toFixed(0) + ' يوم: الفلوس في السوق مش في الخزنة.' : 'Receivable days at ' + r.arDays.toFixed(0) + ': the cash is out with customers, not in the bank.');
+    }
+    if (!f.length) {
+      f.push('__ok__' + (LANG === 'ar'
+        ? 'مفيش علامة خطر واضحة من الأرقام اللي دخلتها. ده مش معناه إن الشركة سليمة — معناه إن النسب اللي قدرت أحسبها مطلعتش بره الحدود.'
+        : 'No clear warning sign from the figures entered. That is not a clean bill of health — it means the ratios I could compute stayed inside their limits.'));
+    }
+    fl.innerHTML = f.slice(0, 6).map(function (x) {
+      var ok = x.indexOf('__ok__') === 0;
+      return '<li' + (ok ? ' class="ok"' : '') + '><i aria-hidden="true">' + (ok ? '✓' : '!') + '</i><span>' + x.replace('__ok__', '') + '</span></li>';
+    }).join('');
+  }
+
+  /* ---------- score out of 100 ---------- */
+  var COMPS = [
+    { k: 'nm', w: 25, get: function (r) { return r.nm_c != null ? r.nm_c * 100 : null; }, pts: [[0, 0], [3, 0.35], [8, 0.75], [15, 1]] },
+    { k: 'nmTrend', w: 15, get: function (r) { return r.dnm != null ? r.dnm : null; }, pts: [[-5, 0], [0, 0.5], [5, 1]] },
+    { k: 'gm', w: 15, get: function (r) { return r.gm_c != null ? r.gm_c * 100 : null; }, pts: [[10, 0], [20, 0.4], [35, 0.8], [45, 1]] },
+    { k: 'growth', w: 15, get: function (r) { return r.growthPct != null ? r.growthPct : null; }, pts: [[-10, 0], [0, 0.5], [10, 0.8], [20, 1]] },
+    { k: 'cr', w: 15, get: function (r) { return r.cr != null ? r.cr : null; }, pts: [[0.8, 0], [1, 0.5], [1.5, 1], [2.5, 1], [4, 0.6]] },
+    { k: 'de', w: 10, get: function (r) { return r.de != null ? r.de : null; }, pts: [[0.3, 1], [1, 0.6], [2, 0.15], [3, 0]] },
+    { k: 'ic', w: 5, get: function (r) { return r.ic != null ? r.ic : null; }, pts: [[1, 0], [2, 0.4], [3, 0.7], [5, 1]] }
+  ];
+
+  function scale(v, pts) {
+    if (v == null || !isFinite(v)) return null;
+    if (v <= pts[0][0]) return pts[0][1];
+    for (var i = 1; i < pts.length; i++) {
+      if (v <= pts[i][0]) {
+        var x0 = pts[i - 1][0], y0 = pts[i - 1][1], x1 = pts[i][0], y1 = pts[i][1];
+        return y0 + (y1 - y0) * ((v - x0) / (x1 - x0));
+      }
+    }
+    return pts[pts.length - 1][1];
+  }
+
+  function scoreOf(r) {
+    var parts = [], wsum = 0;
+    COMPS.forEach(function (c) {
+      var v = c.get(r), sc = scale(v, c.pts);
+      if (sc == null) return;
+      parts.push({ k: c.k, w: c.w, v: v, s: sc });
+      wsum += c.w;
+    });
+    if (parts.length < 3 || !wsum) return null;
+    var total = 0;
+    parts.forEach(function (p) { total += p.w * p.s; });
+    var value = Math.round((total / wsum) * 100);
+    var drags = parts.slice().sort(function (a, b) { return (b.w * (1 - b.s)) - (a.w * (1 - a.s)); }).slice(0, 2);
+    return { value: value, parts: parts, drags: drags, used: wsum };
+  }
+
+  function scoreWord(v) {
+    if (v >= 78) return 0;
+    if (v >= 62) return 1;
+    if (v >= 45) return 2;
+    return 3;
+  }
+
+  function renderScore(r) {
+    var box = $('score');
+    var sc = scoreOf(r);
+    if (!sc) {
+      box.hidden = false;
+      box.innerHTML = '<p class="score-miss">' + t('scoreInsuf') + '</p>';
+      return;
+    }
+    var verdicts = t('verdicts');
+    var rows = sc.parts.map(function (p) {
+      return '<tr><td>' + t('c_' + p.k) + '</td><td dir="ltr">' + p.w + '</td><td dir="ltr">' + p.s.toFixed(2) + '</td><td class="anch">' + t('a_' + p.k) + '</td></tr>';
+    }).join('');
+    var drags = sc.drags.map(function (p) {
+      return '<li><b>' + t('c_' + p.k) + '</b> ' + t('dragLine').replace('{w}', p.w).replace('{s}', p.s.toFixed(2)) + '</li>';
+    }).join('');
+    box.hidden = false;
+    box.innerHTML =
+      '<div class="score-head">' +
+        '<div class="score-num"><b>' + sc.value + '</b><span>/100</span></div>' +
+        '<div class="score-txt"><h3>' + t('scoreTitle') + '</h3><p class="verdict">' + verdicts[scoreWord(sc.value)] + '</p><p class="sub">' + t('scoreSub') + '</p></div>' +
+      '</div>' +
+      '<div class="score-drags"><h4>' + t('dragsTitle') + '</h4><ul>' + drags + '</ul></div>' +
+      '<details class="score-how"><summary>' + t('howTitle') + '</summary><p>' + t('howIntro') + '</p>' +
+        '<table><thead><tr><th>' + t('scoreTitle') + '</th><th>' + t('w') + '</th><th>0-1</th><th></th></tr></thead><tbody>' + rows + '</tbody></table></details>' +
+      '<p class="score-note">' + t('notRating') + '</p>';
+  }
+
+  function fmt(n) {
+    if (n == null || !isFinite(n)) return '—';
+    return new Intl.NumberFormat(LANG === 'ar' ? 'en-EG' : 'en-GB', { maximumFractionDigits: 0 }).format(n);
+  }
+
+  function summaryText() {
+    var r = compute(), m = r.raw, L = [];
+    L.push(LANG === 'ar' ? 'قارئ القوائم — ملخص محسوب من مدخلاتي' : 'Statement reader — summary computed from my inputs');
+    L.push('—');
+    if (r.growthPct != null) L.push((LANG === 'ar' ? 'نمو الإيرادات: ' : 'Revenue growth: ') + signed(r.growthPct) + '%');
+    if (r.gm_c != null) L.push((LANG === 'ar' ? 'الهامش المجمل: ' : 'Gross margin: ') + pct(r.gm_c) + (r.dgm != null ? ' (' + signed(r.dgm) + ' pp)' : ''));
+    if (r.om_c != null) L.push((LANG === 'ar' ? 'الهامش التشغيلي: ' : 'Operating margin: ') + pct(r.om_c));
+    if (r.nm_c != null) L.push((LANG === 'ar' ? 'الهامش الصافي: ' : 'Net margin: ') + pct(r.nm_c));
+    if (r.cr != null) L.push((LANG === 'ar' ? 'نسبة التداول: ' : 'Current ratio: ') + r.cr.toFixed(2));
+    if (r.qr != null) L.push((LANG === 'ar' ? 'النسبة السريعة: ' : 'Quick ratio: ') + r.qr.toFixed(2));
+    if (r.de != null) L.push((LANG === 'ar' ? 'الدين/حقوق الملكية: ' : 'Debt/equity: ') + r.de.toFixed(2));
+    if (r.ic != null) L.push((LANG === 'ar' ? 'تغطية الفوائد: ' : 'Interest cover: ') + r.ic.toFixed(1) + 'x');
+    var sc0 = scoreOf(r);
+    if (sc0) L.push((LANG === 'ar' ? 'الدرجة: ' : 'Score: ') + sc0.value + '/100 (' + t('verdicts')[scoreWord(sc0.value)] + ')');
+    L.push('—');
+    var read = [].slice.call($('read').querySelectorAll('p')).map(function (p) { return p.textContent; });
+    read.forEach(function (x) { L.push(x); });
+    var flags = [].slice.call($('flags').querySelectorAll('li')).map(function (li) { return '- ' + li.textContent; });
+    if (flags.length) { L.push('—'); L.push(LANG === 'ar' ? 'اللي يستاهل الانتباه:' : 'Worth a look:'); flags.forEach(function (x) { L.push(x); }); }
+    L.push('—');
+    L.push(LANG === 'ar' ? 'محسوب بأداة إبراهيم ماهر — ibrahim-maher-3d.surge.sh/analyzer/' : 'Computed with Ibrahim Maher\'s tool — ibrahim-maher-3d.surge.sh/analyzer/');
+    return L.join('\n');
+  }
+
+  function toast(msg) {
+    var el = $('toast'); el.textContent = msg; el.classList.add('on');
+    setTimeout(function () { el.classList.remove('on'); }, 1800);
+  }
+
+  $('seedBtn').addEventListener('click', function () {
+    IDS.forEach(function (id) {
+      $(id).value = (SEED[id] != null) ? SEED[id] : '';
+    });
+    render();
+  });
+  $('clearBtn').addEventListener('click', function () {
+    IDS.forEach(function (id) { $(id).value = ''; });
+    render();
+  });
+  IDS.forEach(function (id) { $(id).addEventListener('input', render); });
+
+  $('copyBtn').addEventListener('click', function () {
+    var txt = summaryText();
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(txt).then(function () { toast(t('copied')); }, function () { toast(t('copied')); });
+    } else {
+      var ta = document.createElement('textarea'); ta.value = txt; document.body.appendChild(ta); ta.select();
+      try { document.execCommand('copy'); } catch (e) {}
+      document.body.removeChild(ta); toast(t('copied'));
+    }
+  });
+  $('dlBtn').addEventListener('click', function () {
+    var blob = new Blob([summaryText()], { type: 'text/plain;charset=utf-8' });
+    var a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = 'statement-summary.txt';
+    document.body.appendChild(a); a.click(); document.body.removeChild(a);
+    setTimeout(function () { URL.revokeObjectURL(a.href); }, 1500);
+  });
+
+  $('langBtn').addEventListener('click', function () {
+    LANG = LANG === 'ar' ? 'en' : 'ar';
+    try { localStorage.setItem('ig-lang', LANG); localStorage.setItem('im-lang', LANG); } catch (e) {}
+    applyLang();
+  });
+
+  function applyLang() {
+    D = T[LANG];
+    document.documentElement.lang = LANG;
+    document.documentElement.dir = LANG === 'ar' ? 'rtl' : 'ltr';
+    $('langBtn').textContent = LANG === 'ar' ? 'EN' : 'ع';
+    document.querySelectorAll('[data-t]').forEach(function (el) { el.textContent = t(el.getAttribute('data-t')); });
+    document.querySelectorAll('[data-back]').forEach(function (el) { el.textContent = t('back'); });
+    document.title = (LANG === 'ar' ? 'قارئ القوائم — أداة تحليل قوائم مالية | إبراهيم ماهر' : 'Statement reader — a financial statement tool | Ibrahim Maher');
+    render();
+  }
+
+  /* opens on the real example: his Juhayna figures, from published statements */
+  var seededOnce = false;
+  function seedIfEmpty() {
+    if (seededOnce) return;
+    var empty = IDS.every(function (id) { return $(id).value.trim() === ''; });
+    if (!empty) { seededOnce = true; return; }
+    IDS.forEach(function (id) { $(id).value = (SEED[id] != null) ? SEED[id] : ''; });
+    seededOnce = true;
+  }
+  seedIfEmpty();
+  applyLang();
+})();
+</script>
+<script src="../sound.js"></script>
+</body>
+</html>

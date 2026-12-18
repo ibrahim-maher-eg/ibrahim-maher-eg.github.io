@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="ar" dir="rtl" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>المختبر المالي — إبراهيم ماهر | Finance Lab — Ibrahim Maher</title>
+<meta name="description" content="نموذج مالي تفاعلي: قائمة دخل 12 شهر، نقطة التعادل، وتدفق نقدي — بيحسب في المتصفح. نسخة شغالة لوحدها وقابلة للمشاركة.">
+<meta name="theme-color" content="#0a0b0f">
+<meta property="og:type" content="website">
+<meta property="og:title" content="المختبر المالي — إبراهيم ماهر">
+<meta property="og:description" content="غيّر أي رقم وشوف أثره على الربح والتدفق النقدي ونقطة التعادل. حساب لحظي في المتصفح.">
+<meta property="og:url" content="https://ibrahim-maher-eg.github.io/lab/">
+<meta property="og:image" content="https://ibrahim-maher-eg.github.io/assets/img/og.png?v=2">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://ibrahim-maher-eg.github.io/assets/img/og.png?v=2">
+<link rel="canonical" href="https://ibrahim-maher-eg.github.io/lab/">
+<link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/css/style.css">
+<link rel="stylesheet" href="../fonts/fonts.css">
+<link rel="stylesheet" href="../fonts/arabic.css">
+<link rel="stylesheet" href="../styles-skin.css">
+<style>
+  .labpage{max-width:1180px;margin-inline:auto;padding:28px 24px 70px}
+  .labtop{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:26px}
+  .labtop .back{display:inline-flex;align-items:center;gap:8px;font-size:13px;color:var(--muted)}
+  .labtop .back:hover{color:var(--brand)}
+  .labhero{max-width:70ch;margin-bottom:26px}
+  .labhero h1{font-size:clamp(1.7rem,3.6vw,2.5rem);margin-bottom:10px}
+  .labhero p{color:var(--muted);font-size:15px}
+  .labpage .lab-grid{margin-top:0}
+  .labpage .kpis{grid-template-columns:repeat(3,1fr)}
+  @media(max-width:1000px){.labpage .kpis{grid-template-columns:repeat(2,1fr)}}
+  @media(max-width:640px){.labpage{padding-inline:18px}.labpage .kpis{grid-template-columns:repeat(2,1fr)}}
+</style>
+</head>
+<body data-title-key="lab.metaTitle">
+<div class="bg-fx" aria-hidden="true">
+  <div class="orb orb-a"></div><div class="orb orb-b"></div><div class="grain"></div>
+</div>
+
+<div class="labpage">
+  <div class="labtop">
+    <a class="brand" href="../index.html">
+      <span class="brand-mark" aria-hidden="true">إ</span>
+      <span class="brand-text"><strong data-i18n="brand.name">إبراهيم ماهر</strong><small data-i18n="brand.role">محاسب · تقارير مالية</small></span>
+    </a>
+    <div class="header-actions" style="margin:0">
+      <button class="icon-btn lang-btn" id="langToggle" type="button" aria-label="Switch language"><span id="langLabel">EN</span></button>
+      <button class="icon-btn" id="themeToggle" type="button" aria-label="الوضع الليلي/النهاري">
+        <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M12 4.5v-2M12 21.5v-2M4.5 12h-2M21.5 12h-2M6.7 6.7 5.3 5.3M18.7 18.7l-1.4-1.4M6.7 17.3l-1.4 1.4M18.7 5.3l-1.4 1.4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><circle cx="12" cy="12" r="4.2" fill="currentColor"/></svg>
+      </button>
+    </div>
+  </div>
+
+  <header class="labhero">
+    <h1 data-i18n="lab.title">نموذج مالي بيشتغل قدامك</h1>
+    <p data-i18n="lab.sub">غيّر أي رقم وشوف أثره على الربح والتدفق النقدي ونقطة التعادل. كل الحساب بيحصل في المتصفح لحظة بلحظة — مفيش صور ولا أرقام ثابتة.</p>
+  </header>
+
+  <div class="lab-grid">
+    <form class="panel controls" id="controls" autocomplete="off" onsubmit="return false">
+      <div class="panel-head">
+        <h3 data-i18n="lab.inputs">المدخلات</h3>
+        <div class="presets" id="presets" role="group" aria-label="أمثلة">
+          <button type="button" class="chip is-active" data-preset="ecom" data-i18n="preset.ecom">متجر إلكتروني</button>
+          <button type="button" class="chip" data-preset="service" data-i18n="preset.service">شركة خدمات</button>
+          <button type="button" class="chip" data-preset="cafe" data-i18n="preset.cafe">كافيه</button>
+          <button type="button" class="chip" data-preset="startup" data-i18n="preset.startup">مشروع جديد</button>
+        </div>
+      </div>
+
+      <div class="ctrl" data-field="revenue">
+        <div class="ctrl-top">
+          <label for="f-revenue" data-i18n="field.revenue">الإيراد الشهري</label>
+          <div class="ctrl-val"><input type="text" id="f-revenue" value="60,000" step="1000" min="0" max="2000000" inputmode="decimal"><span class="unit" data-i18n="unit.egp">ج.م</span></div>
+        </div>
+        <input type="range" id="r-revenue" min="5000" max="500000" step="1000" value="60000" aria-label="الإيراد الشهري">
+      </div>
+      <div class="ctrl" data-field="cogs">
+        <div class="ctrl-top">
+          <label for="f-cogs" data-i18n="field.cogs">التكلفة المباشرة من الإيراد</label>
+          <div class="ctrl-val"><input type="text" id="f-cogs" value="38" step="1" min="0" max="90" inputmode="decimal"><span class="unit">%</span></div>
+        </div>
+        <input type="range" id="r-cogs" min="0" max="90" step="1" value="38" aria-label="التكلفة المباشرة">
+      </div>
+      <div class="ctrl" data-field="fixed">
+        <div class="ctrl-top">
+          <label for="f-fixed" data-i18n="field.fixed">المصاريف الثابتة شهريًا</label>
+          <div class="ctrl-val"><input type="text" id="f-fixed" value="18,000" step="500" min="0" max="500000" inputmode="decimal"><span class="unit" data-i18n="unit.egp">ج.م</span></div>
+        </div>
+        <input type="range" id="r-fixed" min="0" max="200000" step="500" value="18000" aria-label="المصاريف الثابتة">
+      </div>
+      <div class="ctrl" data-field="growth">
+        <div class="ctrl-top">
+          <label for="f-growth" data-i18n="field.growth">النمو الشهري</label>
+          <div class="ctrl-val"><input type="text" id="f-growth" value="2" step="0.5" min="-10" max="15" inputmode="decimal"><span class="unit">%</span></div>
+        </div>
+        <input type="range" id="r-growth" min="-10" max="15" step="0.5" value="2" aria-label="النمو الشهري">
+      </div>
+      <div class="ctrl" data-field="dso">
+        <div class="ctrl-top">
+          <label for="f-dso" data-i18n="field.dso">مدة التحصيل من العملاء</label>
+          <div class="ctrl-val"><input type="text" id="f-dso" value="30" step="5" min="0" max="120" inputmode="numeric"><span class="unit" data-i18n="unit.day">يوم</span></div>
+        </div>
+        <input type="range" id="r-dso" min="0" max="120" step="5" value="30" aria-label="مدة التحصيل">
+      </div>
+      <div class="ctrl" data-field="cash0">
+        <div class="ctrl-top">
+          <label for="f-cash0" data-i18n="field.cash0">الرصيد النقدي في البداية</label>
+          <div class="ctrl-val"><input type="text" id="f-cash0" value="50,000" step="5000" min="0" max="2000000" inputmode="decimal"><span class="unit" data-i18n="unit.egp">ج.م</span></div>
+        </div>
+        <input type="range" id="r-cash0" min="0" max="500000" step="5000" value="50000" aria-label="الرصيد النقدي">
+      </div>
+      <button type="button" class="btn ghost small" id="resetBtn" data-i18n="lab.reset">رجّع الأرقام الأصلية</button>
+    </form>
+
+    <div class="results">
+      <div class="kpis" id="kpis">
+        <div class="kpi"><span class="kpi-label" data-i18n="kpi.rev12">إجمالي الإيراد — 12 شهر</span><strong class="kpi-value" id="kRev">—</strong><span class="kpi-foot" id="kRevFoot">—</span></div>
+        <div class="kpi"><span class="kpi-label" data-i18n="kpi.gross">إجمالي الربح</span><strong class="kpi-value" id="kGross">—</strong><span class="kpi-foot" id="kGrossFoot">—</span></div>
+        <div class="kpi"><span class="kpi-label" data-i18n="kpi.net">صافي الربح — 12 شهر</span><strong class="kpi-value" id="kNet">—</strong><span class="kpi-foot" id="kNetFoot">—</span></div>
+        <div class="kpi"><span class="kpi-label" data-i18n="kpi.margin">هامش صافي الربح</span><strong class="kpi-value" id="kMargin">—</strong><span class="kpi-foot" id="kMarginFoot">—</span></div>
+        <div class="kpi"><span class="kpi-label" data-i18n="kpi.be">نقطة التعادل شهريًا</span><strong class="kpi-value" id="kBe">—</strong><span class="kpi-foot" id="kBeFoot">—</span></div>
+        <div class="kpi"><span class="kpi-label" data-i18n="kpi.mincash">أقل رصيد نقدي</span><strong class="kpi-value" id="kMinCash">—</strong><span class="kpi-foot" id="kMinCashFoot">—</span></div>
+      </div>
+
+      <div class="panel chart-card">
+        <div class="tabs" role="tablist" id="tabs">
+          <button class="tab is-active" role="tab" aria-selected="true" data-chart="monthly" data-i18n="tab.monthly">التوقعات الشهرية</button>
+          <button class="tab" role="tab" aria-selected="false" data-chart="breakeven" data-i18n="tab.be">نقطة التعادل</button>
+          <button class="tab" role="tab" aria-selected="false" data-chart="cash" data-i18n="tab.cash">التدفق النقدي</button>
+          <button class="tab" role="tab" aria-selected="false" data-chart="structure" data-i18n="tab.structure">هيكل التكلفة</button>
+        </div>
+        <div class="chart-host" id="chartHost">
+          <svg id="chart" viewBox="0 0 760 340" role="img" aria-label="رسم بياني"></svg>
+          <div class="tooltip" id="tooltip" hidden></div>
+        </div>
+        <div class="legend" id="legend"></div>
+        <div class="chart-foot">
+          <div class="foot-btns">
+            <button type="button" class="btn ghost small" id="csvBtn" data-i18n="lab.csv">تنزيل CSV</button>
+            <button type="button" class="btn ghost small" id="pnlBtn" data-i18n="lab.pnl">قائمة الدخل</button>
+            <a class="btn ghost small" href="../assets/files/Ibrahim-Maher-Financial-Model.xlsx" download data-i18n="lab.xlsx">نسخة Excel</a>
+          </div>
+          <p class="note" data-i18n="lab.note">أرقام افتراضية للتوضيح. النموذج بيحسب 12 شهر بمعدل نمو ثابت، والتحصيل متأخر بعدد الأيام اللي تختاره.</p>
+        </div>
+      </div>
+      <p class="note" style="margin-top:14px" data-i18n="lab.share">الصفحة دي شغالة لوحدها — تقدر تبعتها لأي حد. وفي منها نسخة Excel بنفس المعادلات.</p>
+    </div>
+  </div>
+</div>
+
+<div class="modal" id="modal" hidden>
+  <div class="modal-backdrop" data-close></div>
+  <div class="modal-box" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <button class="modal-x" data-close aria-label="إغلاق">&times;</button>
+    <div class="modal-body" id="modalBody"></div>
+  </div>
+</div>
+<div class="toast" id="toast" hidden></div>
+
+<script src="../assets/js/i18n.js"></script>
+<script src="../assets/js/app.js"></script>
+<script src="../sound.js"></script>
+</body>
+</html>

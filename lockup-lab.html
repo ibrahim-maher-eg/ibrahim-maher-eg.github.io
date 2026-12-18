@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lockup options</title>
+<link rel="stylesheet" href="fonts/fonts.css">
+<style>
+  :root { --ink: #f6efe7; --muted: #b9aca0; --bg: #000; }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--ink); font-family: "Hanken Grotesk", system-ui, sans-serif; }
+  .lockup { min-height: 844px; width: 390px; display: grid; place-content: center; justify-items: center; gap: 26px; padding: 40px 28px; }
+  .mark { width: 168px; height: auto; display: block; }
+  .name { margin: 0; font-weight: 600; font-size: 27px; line-height: 1; white-space: nowrap; }
+  .role { margin: 0; font-size: 10.5px; font-weight: 500; letter-spacing: 0.42em; text-transform: uppercase; color: var(--muted); }
+  .name span { display: inline-block; }
+
+  /* 1 — tight grotesque, optically corrected */
+  .v1 .name { letter-spacing: -0.012em; font-weight: 700; }
+  .v1 .name .i { margin-right: -0.03em; }
+  .v1 .name .r { margin-right: -0.015em; }
+  .v1 .name .h { margin-right: -0.02em; }
+  .v1 .name .a { margin-right: -0.01em; }
+  .v1 .name .gap { width: 0.34em; }
+
+  /* 2 — refined modern serif */
+  .v2 .name { font-family: "Instrument Serif", Georgia, serif; font-weight: 400; font-size: 33px; letter-spacing: 0.005em; }
+  .v2 .name .gap { width: 0.30em; }
+  .v2 .role { letter-spacing: 0.46em; }
+
+  /* 3 — wide geometric, tracking applied per pair */
+  .v3 .name { font-weight: 500; letter-spacing: 0; font-size: 25px; }
+  .v3 .name .c { margin-right: 0.21em; }
+  .v3 .name .c1 { margin-right: 0.14em; }
+  .v3 .name .gap { width: 0.40em; }
+  .v3 .role { letter-spacing: 0.5em; }
+</style>
+</head>
+<body>
+
+<section class="lockup v1" id="v1">
+  <img class="mark" src="assets/logo-mark.png" alt="IM">
+  <p class="name"><span>I</span><span class="i">B</span><span class="r">R</span><span class="a">A</span><span class="h">H</span><span class="i">I</span><span class="i">M</span><span class="gap"></span><span class="i">M</span><span class="a">A</span><span class="h">H</span><span class="i">E</span><span class="r">R</span></p>
+  <p class="role">Accountant</p>
+</section>
+
+<section class="lockup v2" id="v2">
+  <img class="mark" src="assets/logo-mark.png" alt="IM">
+  <p class="name"><span>I</span><span>B</span><span>R</span><span>A</span><span>H</span><span>I</span><span>M</span><span class="gap"></span><span>M</span><span>A</span><span>H</span><span>E</span><span>R</span></p>
+  <p class="role">Accountant</p>
+</section>
+
+<section class="lockup v3" id="v3">
+  <img class="mark" src="assets/logo-mark.png" alt="IM">
+  <p class="name"><span class="c">I</span><span class="c1">B</span><span class="c">R</span><span class="c">A</span><span class="c">H</span><span class="c">I</span><span class="c1">M</span><span class="gap"></span><span class="c">M</span><span class="c">A</span><span class="c">H</span><span class="c">E</span><span>R</span></p>
+  <p class="role">Accountant</p>
+</section>
+
+</body>
+</html>

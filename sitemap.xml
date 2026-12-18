@@ -1,0 +1,93 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
+  <url>
+    <loc>https://ibrahim-maher-eg.github.io/</loc>
+    <lastmod>2026-12-18</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>1.0</priority>
+  </url>
+  <url>
+    <loc>https://ibrahim-maher-eg.github.io/analysis/juhayna/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ibrahim-maher-eg.github.io/analysis/juhayna/"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://ibrahim-maher-eg.github.io/analysis/juhayna/ar/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ibrahim-maher-eg.github.io/analysis/juhayna/"/>
+    <lastmod>2026-12-18</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://ibrahim-maher-eg.github.io/analysis/juhayna/ar/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ibrahim-maher-eg.github.io/analysis/juhayna/"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://ibrahim-maher-eg.github.io/analysis/juhayna/ar/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ibrahim-maher-eg.github.io/analysis/juhayna/"/>
+    <lastmod>2026-12-18</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://ibrahim-maher-eg.github.io/analysis/edita/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ibrahim-maher-eg.github.io/analysis/edita/"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://ibrahim-maher-eg.github.io/analysis/edita/ar/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ibrahim-maher-eg.github.io/analysis/edita/"/>
+    <lastmod>2026-12-18</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://ibrahim-maher-eg.github.io/analysis/edita/ar/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ibrahim-maher-eg.github.io/analysis/edita/"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://ibrahim-maher-eg.github.io/analysis/edita/ar/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ibrahim-maher-eg.github.io/analysis/edita/"/>
+    <lastmod>2026-12-18</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://ibrahim-maher-eg.github.io/certificates/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ibrahim-maher-eg.github.io/certificates/"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://ibrahim-maher-eg.github.io/certificates/ar/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ibrahim-maher-eg.github.io/certificates/"/>
+    <lastmod>2026-12-18</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://ibrahim-maher-eg.github.io/certificates/ar/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ibrahim-maher-eg.github.io/certificates/"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://ibrahim-maher-eg.github.io/certificates/ar/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ibrahim-maher-eg.github.io/certificates/"/>
+    <lastmod>2026-12-18</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://ibrahim-maher-eg.github.io/analyzer/</loc>
+    <lastmod>2026-12-18</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://ibrahim-maher-eg.github.io/lab/</loc>
+    <lastmod>2026-12-18</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://ibrahim-maher-eg.github.io/translation/</loc>
+    <lastmod>2026-12-18</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://ibrahim-maher-eg.github.io/x-ray/</loc>
+    <lastmod>2026-12-18</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://ibrahim-maher-eg.github.io/licences/</loc>
+    <lastmod>2026-12-18</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.4</priority>
+  </url>
+</urlset>
