@@ -110,7 +110,7 @@ window.PORTFOLIO_I18N = {
       "heading": "Based in Alexandria, where the work is all about numbers.",
       "paragraphs": [
         "A graduate of Alexandria University's Faculty of Commerce, focused on accounting and financial analysis. To me, numbers are more than data — they reveal how a business performs, where it stands, and what its financial position means for better decision-making.",
-        "I build financial models in Excel, run a month-end close end to end in Excel, and analyse financial statements to produce clear, structured and insightful reports.",
+        "I build financial models in Excel, run a month-end close end to end in Excel, and analyse financial statements to produce clear, structured and insightful reports. Arabic is my first language, my English is C1 and my German is B1.",
         "I value accuracy, traceable figures, and reporting that communicates complex financial information with clarity and precision."
       ],
       "skillsHeading": "Areas of Expertise",
@@ -662,7 +662,7 @@ window.PORTFOLIO_I18N = {
       "heading": "من الإسكندرية، والشغل كله على الأرقام",
       "paragraphs": [
         "خريج تجارة جامعة الإسكندرية، مهتم بالمحاسبة والتحليل المالي. بالنسبة لي، الأرقام مش مجرد بيانات؛ هي وسيلة لفهم أداء الشركات، وقياس نتائجها، وتحويلها لمعلومات تساعد على اتخاذ قرارات أفضل.",
-        "بشتغل على بناء النماذج المالية في Excel، وإقفال الشهر من أوله لآخره على Excel، وتحليل القوائم المالية وإعداد التقارير بشكل منظم وواضح.",
+        "بشتغل على بناء النماذج المالية في Excel، وإقفال الشهر من أوله لآخره على Excel، وتحليل القوائم المالية وإعداد التقارير بشكل منظم وواضح. لغتي الأم العربية، والإنجليزي عندي C1، والألماني B1.",
         "بحب الشغل الدقيق، والأرقام اللي يمكن تتبع مصدرها، والتقارير اللي توصل المعلومة من غير تعقيد."
       ],
       "skillsHeading": "مجالات عملي",
