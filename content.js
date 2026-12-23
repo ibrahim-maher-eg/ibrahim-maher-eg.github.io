@@ -2,15 +2,15 @@
 window.PORTFOLIO_I18N = {
   "en": {
     "site": {
-      "title": "Ibrahim Maher — Bookkeeping & Financial Reporting",
+      "title": "Ibrahim Maher — Arabic-English Translator & Bookkeeper",
       "description": "Ibrahim Maher, commerce graduate in Alexandria: financial statements, Excel models, reports in Arabic and English, and a live finance lab that runs in the browser.",
       "lang": "en"
     },
     "person": {
       "name": "Ibrahim Maher",
       "initials": "IM",
-      "specialty": "Accounting · Financial Analysis · Excel",
-      "role": "Commerce graduate, Alexandria — accounting, financial reporting and Excel models",
+      "specialty": "Arabic-English Translation · Bookkeeping · Excel",
+      "role": "Commerce graduate, Alexandria — Arabic-English translation, bookkeeping and Excel models",
       "location": "Alexandria, Egypt",
       "tagline": "I take published financial statements and turn them into a model that says where the money leaks and what to fix first. The analyses themselves are further down this site, with their numbers and their sources.",
       "avatar": "assets/portrait.webp",
@@ -554,15 +554,15 @@ window.PORTFOLIO_I18N = {
   },
   "ar": {
     "site": {
-      "title": "إبراهيم ماهر — محاسبة وتقارير مالية | Ibrahim Maher",
+      "title": "إبراهيم ماهر — مترجم عربي/إنجليزي ومحاسب | Ibrahim Maher",
       "description": "إبراهيم ماهر، خريج تجارة من الإسكندرية: قوائم مالية، نماذج Excel، تقارير عربي وإنجليزي، ومختبر مالي تفاعلي بيحسب في المتصفح.",
       "lang": "ar"
     },
     "person": {
       "name": "إبراهيم ماهر",
       "initials": "IM",
-      "specialty": "المحاسبة · التحليل المالي · Excel",
-      "role": "خريج تجارة، الإسكندرية — محاسبة وتقارير مالية ونماذج إكسل",
+      "specialty": "ترجمة عربي/إنجليزي · محاسبة · Excel",
+      "role": "خريج تجارة، الإسكندرية — ترجمة عربي/إنجليزي ومحاسبة ونماذج إكسل",
       "location": "الإسكندرية، مصر",
       "tagline": "أنا باخد قوائم مالية منشورة وأحوّلها لنموذج بيقول المال بيتسرب منين وإيه اللي يتعمل الأول. تحت في الموقع التحليل نفسه بالأرقام ومصادره.",
       "avatar": "assets/portrait.webp",
