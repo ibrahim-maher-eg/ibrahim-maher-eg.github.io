@@ -2,7 +2,7 @@
 window.PORTFOLIO_I18N = {
   "en": {
     "site": {
-      "title": "Ibrahim Maher — Accountant & Financial Reporting",
+      "title": "Ibrahim Maher — Bookkeeping & Financial Reporting",
       "description": "Ibrahim Maher, commerce graduate in Alexandria: financial statements, Excel models, reports in Arabic and English, and a live finance lab that runs in the browser.",
       "lang": "en"
     },
@@ -53,7 +53,7 @@ window.PORTFOLIO_I18N = {
       "Management reporting",
       "Budgeting & cash-flow forecasting",
       "Excel models & dashboards",
-      "Zoho Books",
+      "Month-end close in Excel",
       "Data cleanup",
       "Financial analysis",
       "Arabic → English translation",
@@ -110,7 +110,7 @@ window.PORTFOLIO_I18N = {
       "heading": "Based in Alexandria, where the work is all about numbers.",
       "paragraphs": [
         "A graduate of Alexandria University's Faculty of Commerce, focused on accounting and financial analysis. To me, numbers are more than data — they reveal how a business performs, where it stands, and what its financial position means for better decision-making.",
-        "I build financial models in Excel, execute end-to-end accounting workflows in Zoho Books, and analyse financial statements to produce clear, structured and insightful reports.",
+        "I build financial models in Excel, run a month-end close end to end in Excel, and analyse financial statements to produce clear, structured and insightful reports.",
         "I value accuracy, traceable figures, and reporting that communicates complex financial information with clarity and precision."
       ],
       "skillsHeading": "Areas of Expertise",
@@ -118,7 +118,7 @@ window.PORTFOLIO_I18N = {
         "Financial Analysis",
         "Financial Modelling in Excel",
         "Financial Statements & Reporting",
-        "Zoho Books",
+        "Month-End Close in Excel",
         "Business Translation — Arabic ↔ English"
       ]
     },
@@ -288,13 +288,12 @@ window.PORTFOLIO_I18N = {
         },
         {
           "period": "2026",
-          "role": "Zoho Books — End-to-End Accounting Simulation",
+          "role": "Accounting Cycle in Excel — Worked Sample",
           "points": [
-            "Set up customer records and accounting workflows.",
-            "Created sales invoices and recorded operating expenses.",
-            "Processed accounting adjustments and reconciliations.",
-            "Generated sample financial statements and reports.",
-            "Documented the complete workflow through practical portfolio samples."
+            "Built a chart of accounts and 15 double-entry transactions for one month.",
+            "Pulled the trial balance from the journal by formula, then the profit and loss and balance sheet from the trial balance.",
+            "Ran six control checks: debits equal credits, no unknown account codes, the trial balance agrees, assets equal liabilities plus equity, and the profit agrees with the equity movement.",
+            "Documented the whole cycle in one workbook a buyer can open and change."
           ]
         }
       ],
@@ -339,8 +338,8 @@ window.PORTFOLIO_I18N = {
           "summary": "Three-statement models, a 12-month income and cash-flow forecast, ratio packs and break-even, all built with formulas rather than typed numbers."
         },
         {
-          "role": "Accounting Software — Zoho Books",
-          "summary": "Customer records, sales invoices, expenses, accounting adjustments and report templates, documented as a full cycle."
+          "role": "Accounting in Excel",
+          "summary": "Chart of accounts, journal, trial balance, month-end close, profit and loss and balance sheet, in one documented cycle with the control checks that prove the books balance."
         },
         {
           "role": "Financial Statement Analysis & Reporting",
@@ -395,16 +394,16 @@ window.PORTFOLIO_I18N = {
           "href": "translation/"
         },
         {
-          "title": "Zoho Books — Complete Accounting Cycle",
-          "meta": "Accounting software · documented end to end",
+          "title": "Accounting Cycle in Excel — Worked Sample",
+          "meta": "Excel workbook · live formulas, six checks",
           "points": [
-            "Customer records",
-            "Sales invoices",
-            "Expense management",
-            "Accounting adjustments",
-            "Financial reports"
+            "Chart of accounts and 15 double-entry transactions",
+            "Trial balance pulled from the journal by formula",
+            "Profit and loss and balance sheet that tie",
+            "Six control checks, all returning OK",
+            "Self-built sample: the business and the figures are made up"
           ],
-          "href": ""
+          "href": "files/Accounting_Cycle_Sample.xlsx"
         },
         {
           "title": "Curriculum Vitae",
@@ -555,7 +554,7 @@ window.PORTFOLIO_I18N = {
   },
   "ar": {
     "site": {
-      "title": "إبراهيم ماهر — محاسب وتقارير مالية | Ibrahim Maher",
+      "title": "إبراهيم ماهر — محاسبة وتقارير مالية | Ibrahim Maher",
       "description": "إبراهيم ماهر، خريج تجارة من الإسكندرية: قوائم مالية، نماذج Excel، تقارير عربي وإنجليزي، ومختبر مالي تفاعلي بيحسب في المتصفح.",
       "lang": "ar"
     },
@@ -606,7 +605,7 @@ window.PORTFOLIO_I18N = {
       "تقارير إدارية",
       "موازنات وتوقّع تدفق نقدي",
       "نماذج Excel ولوحات معلومات",
-      "Zoho Books",
+      "إقفال الشهر على Excel",
       "تنظيم وتنظيف البيانات",
       "تحليل مالي",
       "ترجمة من العربي للإنجليزي",
@@ -663,7 +662,7 @@ window.PORTFOLIO_I18N = {
       "heading": "من الإسكندرية، والشغل كله على الأرقام",
       "paragraphs": [
         "خريج تجارة جامعة الإسكندرية، مهتم بالمحاسبة والتحليل المالي. بالنسبة لي، الأرقام مش مجرد بيانات؛ هي وسيلة لفهم أداء الشركات، وقياس نتائجها، وتحويلها لمعلومات تساعد على اتخاذ قرارات أفضل.",
-        "بشتغل على بناء النماذج المالية باستخدام Excel، وتنفيذ الدورات المحاسبية على Zoho Books، وتحليل القوائم المالية وإعداد التقارير بشكل منظم وواضح.",
+        "بشتغل على بناء النماذج المالية في Excel، وإقفال الشهر من أوله لآخره على Excel، وتحليل القوائم المالية وإعداد التقارير بشكل منظم وواضح.",
         "بحب الشغل الدقيق، والأرقام اللي يمكن تتبع مصدرها، والتقارير اللي توصل المعلومة من غير تعقيد."
       ],
       "skillsHeading": "مجالات عملي",
@@ -671,7 +670,7 @@ window.PORTFOLIO_I18N = {
         "التحليل المالي",
         "النمذجة المالية باستخدام Excel",
         "القوائم والتقارير المالية",
-        "Zoho Books",
+        "إقفال الشهر على Excel",
         "الترجمة التجارية عربي / إنجليزي"
       ]
     },
@@ -841,13 +840,12 @@ window.PORTFOLIO_I18N = {
         },
         {
           "period": "2026",
-          "role": "Zoho Books — محاكاة محاسبية من البداية للنهاية",
+          "role": "دورة محاسبية على Excel — نموذج مشتغل",
           "points": [
-            "إعداد سجلات العملاء ودورات العمل المحاسبية.",
-            "إصدار فواتير البيع وتسجيل المصاريف التشغيلية.",
-            "تنفيذ التسويات المحاسبية والمطابقات.",
-            "إعداد نماذج للقوائم والتقارير المالية.",
-            "توثيق دورة العمل الكاملة من خلال نماذج تطبيقية."
+            "إعداد دليل حسابات و15 قيدًا مزدوجًا لشهر واحد.",
+            "ميزان مراجعة مسحوب من اليومية بالمعادلات، وبعده قائمة الدخل والميزانية من ميزان المراجعة.",
+            "ستة فحوص رقابية: توازن المدين والدائن، وعدم وجود أكواد غير معروفة، وتوافق ميزان المراجعة، وتوازن الميزانية، وتطابق النتيجة مع حقوق الملكية.",
+            "توثيق الدورة الكاملة في ملف واحد يقدر العميل يفتحه ويعدّل فيه."
           ]
         }
       ],
@@ -892,8 +890,8 @@ window.PORTFOLIO_I18N = {
           "summary": "نماذج القوائم الثلاث، وتوقّع دخل وتدفق نقدي لـ 12 شهر، وحزم مؤشرات ونقطة تعادل، كلها معادلات مش أرقام مكتوبة."
         },
         {
-          "role": "برنامج محاسبة — Zoho Books",
-          "summary": "سجلات عملاء وفواتير بيع ومصاريف وتسويات محاسبية ونماذج تقارير، موثّقة كدورة كاملة."
+          "role": "محاسبة على Excel",
+          "summary": "دليل حسابات ويومية وميزان مراجعة وإقفال شهر وقائمة دخل وميزانية، دورة واحدة موثّقة مع الفحوص اللي بتثبت توازن الدفاتر."
         },
         {
           "role": "تحليل وإعداد التقارير المالية",
@@ -948,16 +946,16 @@ window.PORTFOLIO_I18N = {
           "href": "translation/"
         },
         {
-          "title": "Zoho Books — الدورة المحاسبية الكاملة",
-          "meta": "برنامج محاسبة · موثّقة من البداية للنهاية",
+          "title": "دورة محاسبية على Excel — نموذج مشتغل",
+          "meta": "ملف Excel · معادلات حية وستة فحوص",
           "points": [
-            "سجلات العملاء",
-            "فواتير البيع",
-            "إدارة المصاريف",
-            "التسويات المحاسبية",
-            "التقارير المالية"
+            "دليل حسابات و15 قيدًا مزدوجًا",
+            "ميزان مراجعة مسحوب من اليومية بالمعادلات",
+            "قائمة دخل وميزانية متوازنتين",
+            "ستة فحوص رقابية كلها OK",
+            "نموذج من صنعه: الشركة والأرقام كلها افتراضية"
           ],
-          "href": ""
+          "href": "files/Accounting_Cycle_Sample.xlsx"
         },
         {
           "title": "السيرة الذاتية",
