@@ -338,8 +338,8 @@ window.PORTFOLIO_I18N = {
           "summary": "Three-statement models, a 12-month income and cash-flow forecast, ratio packs and break-even, all built with formulas rather than typed numbers."
         },
         {
-          "role": "Accounting in Excel",
-          "summary": "Chart of accounts, journal, trial balance, month-end close, profit and loss and balance sheet, in one documented cycle with the control checks that prove the books balance."
+          "role": "Accounting in Excel and Zoho Books",
+          "summary": "Chart of accounts, journal, trial balance, month-end close, profit and loss and balance sheet in Excel, with the same cycle run in Zoho Books: customer records, sales invoices, expenses, adjustments and reports."
         },
         {
           "role": "Financial Statement Analysis & Reporting",
@@ -890,8 +890,8 @@ window.PORTFOLIO_I18N = {
           "summary": "نماذج القوائم الثلاث، وتوقّع دخل وتدفق نقدي لـ 12 شهر، وحزم مؤشرات ونقطة تعادل، كلها معادلات مش أرقام مكتوبة."
         },
         {
-          "role": "محاسبة على Excel",
-          "summary": "دليل حسابات ويومية وميزان مراجعة وإقفال شهر وقائمة دخل وميزانية، دورة واحدة موثّقة مع الفحوص اللي بتثبت توازن الدفاتر."
+          "role": "محاسبة على Excel وZoho Books",
+          "summary": "دليل حسابات ويومية وميزان مراجعة وإقفال شهر وقائمة دخل وميزانية على Excel، ونفس الدورة على Zoho Books: سجلات عملاء وفواتير بيع ومصاريف وتسويات وتقارير."
         },
         {
           "role": "تحليل وإعداد التقارير المالية",
