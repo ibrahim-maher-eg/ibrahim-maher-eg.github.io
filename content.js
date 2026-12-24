@@ -406,6 +406,26 @@ window.PORTFOLIO_I18N = {
           "href": "files/Accounting_Cycle_Sample.xlsx"
         },
         {
+          "title": "داشبورد مالي — شركة نموذجية",
+          "meta": "صفحة تفاعلية · فلاتر ورسوم وحساب لحظي",
+          "points": [
+            "اتناشر شهر من الإيراد والتكلفة والكاش ومديونية العملاء",
+            "فلاتر الفترة والقطاع والسيناريو بتعيد حساب كل رقم",
+            "بيانات نموذجية ومكتوب على الصفحة إنها نموذجية"
+          ],
+          "href": "dashboard/"
+        },
+        {
+          "title": "Financial Dashboard — Sample Company",
+          "meta": "Interactive page · filters, charts, live arithmetic",
+          "points": [
+            "Twelve months of revenue, cost, cash and receivables",
+            "Period, segment and scenario filters that recompute every figure",
+            "Sample data, labelled as sample on the page"
+          ],
+          "href": "dashboard/"
+        },
+        {
           "title": "Curriculum Vitae",
           "meta": "Arabic and English · one page each",
           "links": [
