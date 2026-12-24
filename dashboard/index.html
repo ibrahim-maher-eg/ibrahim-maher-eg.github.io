@@ -262,7 +262,7 @@ tfoot td{font-weight:600;border-top:1px solid var(--line);border-bottom:none}
     var cash = rows.length ? rows[rows.length-1].cash : 0;
     var t = I18N[lang];
     var cards = [
-      {k:t.kRev, v:money(rev), d:rows.length+" "+t.nMonths},
+      {k:t.kRev, v:money(rev), d:fmt(rows.length)+" "+t.nMonths},
       {k:t.kMargin, v:margin.toFixed(1)+"%", d:t.dMargin},
       {k:t.kProfit, v:money(profit), d:t.dProfit, cls: profit>=0?"up":"down"},
       {k:t.kCash, v:money(cash), d:t.dCash}
