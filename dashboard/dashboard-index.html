@@ -1,0 +1,368 @@
+<!doctype html>
+<html lang="en" dir="ltr" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Financial Dashboard — Sample Company | Ibrahim Maher</title>
+<meta name="description" content="An interactive financial dashboard built on clearly-labelled sample data: revenue, costs, margin, cash and receivables that recompute as you filter. Built by Ibrahim Maher, bookkeeper and Arabic-English translator.">
+<meta name="theme-color" content="#0a0b0f">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Financial Dashboard — Sample Company">
+<meta property="og:description" content="Filters, charts and figures that recompute in the browser. Every number comes from labelled sample data.">
+<meta property="og:url" content="https://ibrahim-maher-eg.github.io/dashboard/">
+<link rel="canonical" href="https://ibrahim-maher-eg.github.io/dashboard/">
+<link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+<style>
+:root{
+  --bg:#0a0b0f; --surface:#12141a; --surface-2:#171a21; --line:#262a33;
+  --ink:#f2efe9; --muted:#9aa3ae; --copper:#d98a4a; --copper-soft:#f0b07a;
+  --good:#6fbf8b; --bad:#e2705f;
+  --font:"Hanken Grotesk",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  --serif:"Instrument Serif","Iowan Old Style",Georgia,serif;
+  --radius:14px;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{background:var(--bg);color:var(--ink);font-family:var(--font);line-height:1.55;-webkit-font-smoothing:antialiased}
+body[dir="rtl"]{font-family:"Amiri",var(--font)}
+a{color:inherit}
+.wrap{max-width:1180px;margin:0 auto;padding:26px 20px 70px}
+.top{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;margin-bottom:26px}
+.back{display:inline-flex;align-items:center;gap:8px;color:var(--muted);text-decoration:none;font-size:13px}
+.back:hover{color:var(--copper)}
+.lang{border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:999px;padding:7px 14px;font-size:12.5px;letter-spacing:.06em;cursor:pointer}
+.lang:hover{border-color:var(--copper);color:var(--copper-soft)}
+h1{font-family:var(--serif);font-weight:400;font-size:clamp(1.8rem,4vw,2.7rem);line-height:1.15;margin:0 0 10px}
+.lede{color:var(--muted);max-width:66ch;font-size:15px;margin:0 0 18px}
+.sample{display:flex;gap:12px;align-items:flex-start;border:1px solid rgba(217,138,74,.35);background:rgba(217,138,74,.08);border-radius:12px;padding:12px 14px;font-size:13px;color:#f3d6b8;margin-bottom:22px}
+.sample b{color:var(--copper-soft)}
+.controls{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:20px}
+.field{display:flex;flex-direction:column;gap:6px}
+.field label{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+select{appearance:none;background:var(--surface);color:var(--ink);border:1px solid var(--line);border-radius:10px;padding:9px 32px 9px 12px;font-size:13.5px;font-family:inherit;min-width:150px;cursor:pointer}
+select:focus{outline:2px solid var(--copper);outline-offset:1px}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:22px}
+.kpi{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:14px 16px}
+.kpi .k{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-bottom:6px}
+.kpi .v{font-size:clamp(1.2rem,2.2vw,1.6rem);font-weight:600;font-variant-numeric:tabular-nums}
+.kpi .d{font-size:12px;color:var(--muted);margin-top:4px}
+.up{color:var(--good)} .down{color:var(--bad)}
+.grid{display:grid;grid-template-columns:1.55fr 1fr;gap:14px;margin-bottom:14px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:16px}
+.card h2{font-size:13px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);font-weight:600;margin:0 0 12px}
+svg{display:block;width:100%;height:auto;overflow:visible}
+.legend{display:flex;gap:16px;flex-wrap:wrap;font-size:12px;color:var(--muted);margin-top:10px}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-inline-end:6px;vertical-align:middle}
+table{width:100%;border-collapse:collapse;font-size:13px;font-variant-numeric:tabular-nums}
+th,td{text-align:end;padding:8px 6px;border-bottom:1px solid var(--line)}
+th:first-child,td:first-child{text-align:start}
+th{font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);font-weight:600}
+tbody tr:hover{background:var(--surface-2)}
+tfoot td{font-weight:600;border-top:1px solid var(--line);border-bottom:none}
+.note{color:var(--muted);font-size:12.5px;margin-top:14px}
+.foot{margin-top:30px;border-top:1px solid var(--line);padding-top:16px;color:var(--muted);font-size:12.5px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.foot a{color:var(--copper-soft);text-decoration:none}
+@media(max-width:900px){.grid{grid-template-columns:1fr}.kpis{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:520px){.kpis{grid-template-columns:1fr 1fr}.wrap{padding-inline:16px}select{min-width:0;width:100%}.field{flex:1 1 140px}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top">
+    <a class="back" href="../"><span aria-hidden="true">←</span> <span data-i18n="back">Back to the site</span></a>
+    <button class="lang" id="langBtn" type="button">العربية</button>
+  </div>
+
+  <h1 data-i18n="title">Financial dashboard, one sample company</h1>
+  <p class="lede" data-i18n="lede">Twelve months of revenue, cost, cash and receivables with filters that recompute everything in the browser. The arithmetic is real; the company is not.</p>
+
+  <div class="sample">
+    <span aria-hidden="true">●</span>
+    <div><b data-i18n="sampleB">Sample data.</b> <span data-i18n="sampleT">Northlight Trading Co. is a fictional business made up to demonstrate the method. No client figures appear on this page.</span></div>
+  </div>
+
+  <div class="controls">
+    <div class="field">
+      <label for="period" data-i18n="lPeriod">Period</label>
+      <select id="period">
+        <option value="12" data-i18n="pFull">Full year</option>
+        <option value="6" data-i18n="pH2">Last 6 months</option>
+        <option value="3" data-i18n="pQ4">Last quarter</option>
+      </select>
+    </div>
+    <div class="field">
+      <label for="segment" data-i18n="lSegment">Segment</label>
+      <select id="segment">
+        <option value="all" data-i18n="sAll">Both segments</option>
+        <option value="services" data-i18n="sServices">Services</option>
+        <option value="products" data-i18n="sProducts">Products</option>
+      </select>
+    </div>
+    <div class="field">
+      <label for="scenario" data-i18n="lScenario">Scenario</label>
+      <select id="scenario">
+        <option value="base" data-i18n="scBase">Base case</option>
+        <option value="down" data-i18n="scDown">Revenue −10%</option>
+        <option value="cost" data-i18n="scCost">Costs +5%</option>
+      </select>
+    </div>
+  </div>
+
+  <div class="kpis" id="kpis"></div>
+
+  <div class="grid">
+    <div class="card">
+      <h2 data-i18n="cRevenue">Revenue against total cost, by month</h2>
+      <svg id="bars" viewBox="0 0 640 260" role="img" aria-label="Monthly revenue and cost"></svg>
+      <div class="legend">
+        <span><i style="background:var(--copper)"></i><span data-i18n="lgRev">Revenue</span></span>
+        <span><i style="background:#5b6472"></i><span data-i18n="lgCost">Total cost</span></span>
+        <span><i style="background:var(--good)"></i><span data-i18n="lgProfit">Profit line</span></span>
+      </div>
+    </div>
+    <div class="card">
+      <h2 data-i18n="cCost">Where the cost goes</h2>
+      <svg id="donut" viewBox="0 0 240 240" role="img" aria-label="Cost breakdown"></svg>
+      <div class="legend" id="donutLegend"></div>
+    </div>
+  </div>
+
+  <div class="card" style="margin-bottom:14px">
+    <h2 data-i18n="cCash">Cash balance at month end</h2>
+    <svg id="cash" viewBox="0 0 640 200" role="img" aria-label="Cash balance"></svg>
+  </div>
+
+  <div class="card">
+    <h2 data-i18n="cTable">The numbers behind the charts</h2>
+    <div style="overflow-x:auto">
+      <table id="tbl">
+        <thead><tr>
+          <th data-i18n="tMonth">Month</th>
+          <th data-i18n="tRev">Revenue</th>
+          <th data-i18n="tCost">Cost</th>
+          <th data-i18n="tProfit">Profit</th>
+          <th data-i18n="tMargin">Margin</th>
+          <th data-i18n="tCash">Cash</th>
+          <th data-i18n="tAr">Receivables</th>
+        </tr></thead>
+        <tbody></tbody>
+        <tfoot></tfoot>
+      </table>
+    </div>
+    <p class="note" data-i18n="note">Every cell is computed from the sample ledger on this page. Change a filter above and the table, the charts and the figures at the top all move together.</p>
+  </div>
+
+  <div class="foot">
+    <span data-i18n="built">Built by Ibrahim Maher — bookkeeping, month-end close and Excel models, plus Arabic–English translation.</span>
+    <a href="../">ibrahim-maher-eg.github.io</a>
+  </div>
+</div>
+
+<script>
+(function(){
+  "use strict";
+  // ---- sample ledger: one fictional company, twelve months -------------------
+  var MONTHS = [
+    {m:"2026-01", revS: 42000, revP: 31000, cogsS: 16800, cogsP: 19800, opex: 21500, cash: 38000, ar: 26000},
+    {m:"2026-02", revS: 44500, revP: 29500, cogsS: 17800, cogsP: 18900, opex: 21600, cash: 41000, ar: 27500},
+    {m:"2026-03", revS: 48000, revP: 34000, cogsS: 19200, cogsP: 21800, opex: 22300, cash: 44500, ar: 31000},
+    {m:"2026-04", revS: 46000, revP: 32000, cogsS: 18400, cogsP: 20500, opex: 21900, cash: 46200, ar: 29500},
+    {m:"2026-05", revS: 51000, revP: 35500, cogsS: 20400, cogsP: 22700, opex: 23100, cash: 50100, ar: 33000},
+    {m:"2026-06", revS: 53500, revP: 37000, cogsS: 21400, cogsP: 23700, opex: 23800, cash: 53400, ar: 35000},
+    {m:"2026-07", revS: 49800, revP: 33000, cogsS: 19900, cogsP: 21100, opex: 22900, cash: 52600, ar: 32500},
+    {m:"2026-08", revS: 47200, revP: 30500, cogsS: 18900, cogsP: 19500, opex: 22400, cash: 51800, ar: 30500},
+    {m:"2026-09", revS: 52000, revP: 36000, cogsS: 20800, cogsP: 23000, opex: 23400, cash: 55100, ar: 34500},
+    {m:"2026-10", revS: 56500, revP: 39500, cogsS: 22600, cogsP: 25300, opex: 24200, cash: 58900, ar: 37000},
+    {m:"2026-11", revS: 58000, revP: 41000, cogsS: 23200, cogsP: 26200, opex: 24600, cash: 62300, ar: 38500},
+    {m:"2026-12", revS: 61500, revP: 43000, cogsS: 24600, cogsP: 27500, opex: 25100, cash: 66800, ar: 41000}
+  ];
+
+  var I18N = {
+    en: {
+      back:"Back to the site", title:"Financial dashboard, one sample company",
+      lede:"Twelve months of revenue, cost, cash and receivables with filters that recompute everything in the browser. The arithmetic is real; the company is not.",
+      sampleB:"Sample data.", sampleT:"Northlight Trading Co. is a fictional business made up to demonstrate the method. No client figures appear on this page.",
+      lPeriod:"Period", pFull:"Full year", pH2:"Last 6 months", pQ4:"Last quarter",
+      lSegment:"Segment", sAll:"Both segments", sServices:"Services", sProducts:"Products",
+      lScenario:"Scenario", scBase:"Base case", scDown:"Revenue −10%", scCost:"Costs +5%",
+      cRevenue:"Revenue against total cost, by month", lgRev:"Revenue", lgCost:"Total cost", lgProfit:"Profit line",
+      cCost:"Where the cost goes", cCash:"Cash balance at month end", cTable:"The numbers behind the charts",
+      tMonth:"Month", tRev:"Revenue", tCost:"Cost", tProfit:"Profit", tMargin:"Margin", tCash:"Cash", tAr:"Receivables",
+      note:"Every cell is computed from the sample ledger on this page. Change a filter above and the table, the charts and the figures at the top all move together.",
+      built:"Built by Ibrahim Maher — bookkeeping, month-end close and Excel models, plus Arabic–English translation.",
+      kRev:"Revenue", kMargin:"Gross margin", kProfit:"Net profit", kCash:"Closing cash",
+      dRev:"across the selected months", dMargin:"after cost of sales", dProfit:"after operating costs", dCash:"last month in range",
+      costOpex:"Operating costs", costCogs:"Cost of sales", seg:"segment", nMonths:"months"
+    },
+    ar: {
+      back:"رجوع للموقع", title:"داشبورد مالي لشركة نموذجية",
+      lede:"اتناشر شهر من الإيراد والتكلفة والكاش والعملاء، بفلاتر بتعيد حساب كل حاجة في المتصفح. الحساب حقيقي، والشركة مش حقيقية.",
+      sampleB:"بيانات نموذجية.", sampleT:"شركة نورث لايت التجارية شركة افتراضية اتعملت لشرح الطريقة. مفيش أي أرقام عميل على الصفحة دي.",
+      lPeriod:"الفترة", pFull:"السنة كاملة", pH2:"آخر ٦ شهور", pQ4:"آخر ربع",
+      lSegment:"القطاع", sAll:"القطاعين", sServices:"خدمات", sProducts:"منتجات",
+      lScenario:"السيناريو", scBase:"الحالة الأساسية", scDown:"الإيراد −١٠٪", scCost:"التكاليف +٥٪",
+      cRevenue:"الإيراد مقابل التكلفة الكلية، شهر بشهر", lgRev:"الإيراد", lgCost:"التكلفة الكلية", lgProfit:"خط الربح",
+      cCost:"التكلفة رايحة فين", cCash:"رصيد الكاش آخر الشهر", cTable:"الأرقام اللي ورا الرسوم",
+      tMonth:"الشهر", tRev:"الإيراد", tCost:"التكلفة", tProfit:"الربح", tMargin:"الهامش", tCash:"الكاش", tAr:"مديونية العملاء",
+      note:"كل خانة محسوبة من دفتر البيانات النموذجي اللي على الصفحة. غيّر أي فلتر فوق، والجدول والرسوم والأرقام اللي فوق كلهم بيتحركوا مع بعض.",
+      built:"من شغل إبراهيم ماهر — مسك دفاتر وإقفال شهر ونماذج إكسل، وترجمة عربي–إنجليزي.",
+      kRev:"الإيراد", kMargin:"هامش الربح الإجمالي", kProfit:"صافي الربح", kCash:"كاش آخر الفترة",
+      dRev:"عن الشهور المختارة", dMargin:"بعد تكلفة المبيعات", dProfit:"بعد التكاليف التشغيلية", dCash:"آخر شهر في الفترة",
+      costOpex:"تكاليف تشغيلية", costCogs:"تكلفة المبيعات", seg:"القطاع", nMonths:"شهور"
+    }
+  };
+
+  var lang = "en";
+  var fmt = function(v){ return new Intl.NumberFormat(lang==="ar"?"ar-EG":"en-US",{maximumFractionDigits:0}).format(Math.round(v)); };
+  var money = function(v){ return fmt(v); };
+
+  function applyLang(l){
+    lang = l;
+    document.documentElement.lang = l;
+    document.documentElement.dir = l==="ar" ? "rtl" : "ltr";
+    document.body.dir = l==="ar" ? "rtl" : "ltr";
+    var t = I18N[l];
+    document.querySelectorAll("[data-i18n]").forEach(function(el){
+      var k = el.getAttribute("data-i18n");
+      if(t[k]) el.textContent = t[k];
+    });
+    document.getElementById("langBtn").textContent = l==="ar" ? "English" : "العربية";
+    render();
+  }
+
+  function slice(){
+    var p = parseInt(document.getElementById("period").value,10);
+    return MONTHS.slice(MONTHS.length - p);
+  }
+  function seg(){
+    return document.getElementById("segment").value;
+  }
+  function scen(){
+    return document.getElementById("scenario").value;
+  }
+
+  function calc(row){
+    var s = seg(), sc = scen();
+    var rev = s==="products" ? row.revP : s==="services" ? row.revS : row.revS + row.revP;
+    var cogs = s==="products" ? row.cogsP : s==="services" ? row.cogsS : row.cogsS + row.cogsP;
+    var opex = row.opex;
+    if(sc==="down"){ rev = rev*0.9; }
+    if(sc==="cost"){ cogs = cogs*1.05; opex = opex*1.05; }
+    var profit = rev - cogs - opex;
+    var margin = rev ? (rev-cogs)/rev*100 : 0;
+    return {rev:rev, cogs:cogs, opex:opex, cost:cogs+opex, profit:profit, margin:margin, cash:row.cash, ar:row.ar, m:row.m};
+  }
+
+  function renderKpis(rows){
+    var rev = rows.reduce(function(a,r){return a+r.rev},0);
+    var profit = rows.reduce(function(a,r){return a+r.profit},0);
+    var cogs = rows.reduce(function(a,r){return a+r.cogs},0);
+    var margin = rev ? (rev-cogs)/rev*100 : 0;
+    var cash = rows.length ? rows[rows.length-1].cash : 0;
+    var t = I18N[lang];
+    var cards = [
+      {k:t.kRev, v:money(rev), d:fmt(rows.length)+" "+t.nMonths},
+      {k:t.kMargin, v:margin.toFixed(1)+"%", d:t.dMargin},
+      {k:t.kProfit, v:money(profit), d:t.dProfit, cls: profit>=0?"up":"down"},
+      {k:t.kCash, v:money(cash), d:t.dCash}
+    ];
+    document.getElementById("kpis").innerHTML = cards.map(function(c){
+      return '<div class="kpi"><div class="k">'+c.k+'</div><div class="v '+(c.cls||"")+'">'+c.v+'</div><div class="d">'+c.d+'</div></div>';
+    }).join("");
+  }
+
+  function renderBars(rows){
+    var svg = document.getElementById("bars");
+    var W=640,H=260,pad={l:8,r:8,t:14,b:26};
+    var max = Math.max.apply(null, rows.map(function(r){return Math.max(r.rev,r.cost)}).concat([1]));
+    var n = rows.length, bw = (W-pad.l-pad.r)/n, barW = Math.min(18, bw*0.28);
+    var y = function(v){ return pad.t + (H-pad.t-pad.b) * (1 - v/max); };
+    var parts = [];
+    // grid
+    for(var g=0; g<=3; g++){
+      var gy = pad.t + (H-pad.t-pad.b)*g/3;
+      parts.push('<line x1="'+pad.l+'" y1="'+gy+'" x2="'+(W-pad.r)+'" y2="'+gy+'" stroke="#262a33" stroke-width="1"/>');
+    }
+    rows.forEach(function(r,i){
+      var x = pad.l + i*bw + bw/2;
+      parts.push('<rect x="'+(x-barW-2)+'" y="'+y(r.rev)+'" width="'+barW+'" height="'+(H-pad.b-y(r.rev))+'" rx="3" fill="#d98a4a"><animate attributeName="height" from="0" to="'+(H-pad.b-y(r.rev))+'" dur="0.6s" fill="freeze"/><animate attributeName="y" from="'+(H-pad.b)+'" to="'+y(r.rev)+'" dur="0.6s" fill="freeze"/></rect>');
+      parts.push('<rect x="'+(x+2)+'" y="'+y(r.cost)+'" width="'+barW+'" height="'+(H-pad.b-y(r.cost))+'" rx="3" fill="#5b6472"><animate attributeName="height" from="0" to="'+(H-pad.b-y(r.cost))+'" dur="0.6s" fill="freeze"/><animate attributeName="y" from="'+(H-pad.b)+'" to="'+y(r.cost)+'" dur="0.6s" fill="freeze"/></rect>');
+      parts.push('<text x="'+x+'" y="'+(H-8)+'" text-anchor="middle" font-size="9.5" fill="#9aa3ae">'+r.m.slice(5)+'</text>');
+    });
+    // profit line
+    var pts = rows.map(function(r,i){ return (pad.l + i*bw + bw/2)+","+y(Math.max(0,r.profit)); }).join(" ");
+    parts.push('<polyline points="'+pts+'" fill="none" stroke="#6fbf8b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" opacity="0.9"/>');
+    svg.innerHTML = parts.join("");
+  }
+
+  function renderDonut(rows){
+    var cogs = rows.reduce(function(a,r){return a+r.cogs},0);
+    var opex = rows.reduce(function(a,r){return a+r.opex},0);
+    var total = cogs+opex || 1;
+    var svg = document.getElementById("donut");
+    var R=84, C=2*Math.PI*R, cx=120, cy=120;
+    var a1 = C * (cogs/total);
+    svg.innerHTML =
+      '<circle cx="'+cx+'" cy="'+cy+'" r="'+R+'" fill="none" stroke="#262a33" stroke-width="22"/>'+
+      '<circle cx="'+cx+'" cy="'+cy+'" r="'+R+'" fill="none" stroke="#5b6472" stroke-width="22" stroke-dasharray="'+C+'" stroke-dashoffset="0" transform="rotate(-90 '+cx+' '+cy+')"/>'+
+      '<circle cx="'+cx+'" cy="'+cy+'" r="'+R+'" fill="none" stroke="#d98a4a" stroke-width="22" stroke-dasharray="'+a1+' '+(C-a1)+'" transform="rotate(-90 '+cx+' '+cy+')"><animate attributeName="stroke-dasharray" from="0 '+C+'" to="'+a1+' '+(C-a1)+'" dur="0.7s" fill="freeze"/></circle>'+
+      '<text x="'+cx+'" y="'+(cy-4)+'" text-anchor="middle" font-size="20" fill="#f2efe9">'+money(total)+'</text>'+
+      '<text x="'+cx+'" y="'+(cy+16)+'" text-anchor="middle" font-size="9.5" fill="#9aa3ae">'+I18N[lang].tCost.toUpperCase()+'</text>';
+    var t = I18N[lang];
+    document.getElementById("donutLegend").innerHTML =
+      '<span><i style="background:var(--copper)"></i>'+t.costCogs+' · '+money(cogs)+'</span>'+
+      '<span><i style="background:#5b6472"></i>'+t.costOpex+' · '+money(opex)+'</span>';
+  }
+
+  function renderCash(rows){
+    var svg = document.getElementById("cash");
+    var W=640,H=200,pad={l:8,r:8,t:16,b:24};
+    var vals = rows.map(function(r){return r.cash});
+    var min = Math.min.apply(null, vals), max = Math.max.apply(null, vals);
+    var span = (max-min)||1;
+    var x = function(i){ return pad.l + (W-pad.l-pad.r) * (rows.length===1?0.5:i/(rows.length-1)); };
+    var y = function(v){ return pad.t + (H-pad.t-pad.b) * (1-(v-min)/span); };
+    var line = rows.map(function(r,i){return x(i)+","+y(r.cash)}).join(" ");
+    var area = pad.l+","+(H-pad.b)+" "+line+" "+(W-pad.r)+","+(H-pad.b);
+    svg.innerHTML =
+      '<polygon points="'+area+'" fill="rgba(217,138,74,0.12)"/>'+
+      '<polyline points="'+line+'" fill="none" stroke="#d98a4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">'+
+      '<animate attributeName="stroke-dasharray" from="0 1200" to="1200 0" dur="0.9s" fill="freeze"/></polyline>'+
+      rows.map(function(r,i){ return '<circle cx="'+x(i)+'" cy="'+y(r.cash)+'" r="3" fill="#f0b07a"/>'; }).join("");
+  }
+
+  function renderTable(rows){
+    var tbody = document.querySelector("#tbl tbody");
+    var tfoot = document.querySelector("#tbl tfoot");
+    tbody.innerHTML = rows.map(function(r){
+      return '<tr><td>'+r.m+'</td><td>'+money(r.rev)+'</td><td>'+money(r.cost)+'</td><td class="'+(r.profit>=0?"up":"down")+'">'+money(r.profit)+'</td><td>'+r.margin.toFixed(1)+'%</td><td>'+money(r.cash)+'</td><td>'+money(r.ar)+'</td></tr>';
+    }).join("");
+    var rev = rows.reduce(function(a,r){return a+r.rev},0);
+    var cost = rows.reduce(function(a,r){return a+r.cost},0);
+    var profit = rows.reduce(function(a,r){return a+r.profit},0);
+    tfoot.innerHTML = '<tr><td>'+I18N[lang].tMonth+' 1–'+rows.length+'</td><td>'+money(rev)+'</td><td>'+money(cost)+'</td><td>'+money(profit)+'</td><td>'+((rev-cost)/rev*100).toFixed(1)+'%</td><td>'+money(rows[rows.length-1].cash)+'</td><td>'+money(rows[rows.length-1].ar)+'</td></tr>';
+  }
+
+  function render(){
+    var rows = slice().map(calc);
+    renderKpis(rows);
+    renderBars(rows);
+    renderDonut(rows);
+    renderCash(rows);
+    renderTable(rows);
+  }
+
+  document.getElementById("period").addEventListener("change", render);
+  document.getElementById("segment").addEventListener("change", render);
+  document.getElementById("scenario").addEventListener("change", render);
+  document.getElementById("langBtn").addEventListener("click", function(){ applyLang(lang==="en"?"ar":"en"); });
+
+  // open in Arabic when the visitor came from the Arabic site, otherwise English
+  var stored = null;
+  try { stored = localStorage.getItem("site-lang"); } catch(e){}
+  applyLang(stored === "ar" ? "ar" : "en");
+})();
+</script>
+</body>
+</html>
